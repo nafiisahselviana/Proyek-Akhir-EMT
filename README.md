@@ -1,5 +1,5 @@
 # Proyek Akhir Aplikasi Komputer 
-# Euler Math Toolbox 
+## Euler Math Toolbox 
 
 ### Identitas Mahasiswa
 - Nama            : Nafiisah Selviana Hakim
@@ -14,7 +14,7 @@ Repository ini berisi kumpulan hasil pekerjaan selama perkuliahan Aplikasi Kompu
 
 | Folder/File | Keterangan |
 |---|---|
-| `Notebook-EMT/` | Kumpulan file notebook EMT (`.en`) |
+| `Notebook EMT/` | Kumpulan file notebook EMT (`.en`) |
 | `Images/` | Kumpulan gambar pendukung notebook EMT |
 | `LaTeX/` | File sumber dokumen LaTeX (`.tex`) |
 | `Markdown/` | File dokumen Markdown (`.md`) |
@@ -24,5 +24,5 @@ Repository ini berisi kumpulan hasil pekerjaan selama perkuliahan Aplikasi Kompu
 ### Repository dan Website
 
 - **Repository GitHub:** [Proyek-Akhir-EMT](https://github.com/nafiisahselviana/Proyek-Akhir-EMT)
-- **Website GitHub Pages:** [Proyek-Akhir-EMT]((https://nafiisahselviana.github.io/Proyek-Akhir-EMT/))
+- **Website GitHub Pages:** [Proyek-Akhir-EMT](https://nafiisahselviana.github.io/Proyek-Akhir-EMT/)
 
