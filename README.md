@@ -18,7 +18,7 @@ Repository ini berisi kumpulan hasil pekerjaan selama perkuliahan Aplikasi Kompu
 | `Images/` | Kumpulan gambar pendukung notebook EMT |
 | `LaTeX/` | File sumber dokumen LaTeX (`.tex`) |
 | `Markdown/` | File dokumen Markdown (`.md`) |
-| `PDF/` | Hasil akhir dokumen dalam format PDF |
+| `PDF/` | Hasil akhir dokumen dalam format PDF (`.pdf`) |
 | `README.md` | Informasi dan dokumentasi repository |
 
 ### Repository dan Website
