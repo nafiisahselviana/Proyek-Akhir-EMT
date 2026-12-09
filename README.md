@@ -1,5 +1,5 @@
 # Proyek Akhir Aplikasi Komputer 
-## Euler Math Toolbox 
+# Euler Math Toolbox 
 
 ### Identitas Mahasiswa
 - Nama            : Nafiisah Selviana Hakim
