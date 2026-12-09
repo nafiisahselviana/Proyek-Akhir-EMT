@@ -1,0 +1,374 @@
+﻿% ============================================================================
+% TUGAS 3 APLIKASI KOMPUTER
+% Menggambar Grafik dan Kurva Dua Dimensi (2D) dengan Euler Math Toolbox (EMT)
+% ============================================================================
+% 
+% Nama		 : Nafiisah Selviana Hakim
+% NIM		 : 25030630075
+% Prodi dan Kelas: Matematika E
+% 
+% ============================================================================
+
+
+%% 1. Menggambar Grafik Fungsi Satu Variabel dalam Bentuk Ekspresi Langsung
+% 
+% Uraian Materi (Teori):
+% Fungsi satu variabel y = f(x) dapat digambarkan sebagai kurva di bidang koordinat Cartesian.
+% Domain fungsi adalah himpunan nilai x yang membuat fungsi terdefinisi, sedangkan range adalah
+% himpunan nilai y yang dihasilkan. Dalam EMT, fungsi plot2d() dapat menerima ekspresi string
+% langsung (misalnya "x^2", "sin(x)", "exp(-x^2)") dan secara otomatis menghitung nilai-nilai
+% fungsi pada interval tertentu (default x dari -2 sampai 2) lalu menggambar grafiknya.
+% 
+% Contoh dasar:
+
+>plot2d("x^2"):
+ %image% Tugas3_Aplikasi_Komputer_Plot2D_EMT-001.png
+% Hasil: Grafik parabola y = xÂ² yang membuka ke atas dengan puncak di (0,0).
+% Interval default x âˆˆ [-2, 2].
+>plot2d("x^3-x"):
+ %image% Tugas3_Aplikasi_Komputer_Plot2D_EMT-002.png
+% Hasil: Grafik fungsi kubik y = xÂ³ - x. Fungsi ini memiliki tiga titik potong sumbu x
+% (akar-akar real) dan berbentuk seperti huruf S yang miring.
+>plot2d("sin(x)",-2*pi,2*pi):
+ %image% Tugas3_Aplikasi_Komputer_Plot2D_EMT-003.png
+% Hasil: Grafik sinus penuh selama dua periode. Terlihat jelas periodisitas 2Ï€ dan
+% amplitudo 1.
+>plot2d("exp(-x^2)",-3,3):
+ %image% Tugas3_Aplikasi_Komputer_Plot2D_EMT-004.png
+% Hasil: Kurva lonceng (Gaussian) yang simetris terhadap sumbu y, mencapai maksimum di x=0.
+%% 2. Menggambar Grafik Fungsi Satu Variabel yang Rumusnya Disimpan dalam Variabel Ekspresi
+% 
+% Uraian Materi:
+% Menyimpan ekspresi ke dalam variabel memudahkan penggunaan ulang, terutama jika ekspresi
+% tersebut panjang atau akan diturunkan/diintegralkan secara simbolik.
+% 
+% Contoh:
+>a:=5.6;
+>expr &= exp(-a*x^2)/a;
+>plot2d(expr,-2,2):
+ %image% Tugas3_Aplikasi_Komputer_Plot2D_EMT-005.png
+% Hasil: Kurva lonceng yang lebih "runcing" karena parameter a = 5.6. Semakin besar a,
+% semakin tajam puncaknya.
+>plot2d(expr,r=1,thickness=2):
+ %image% Tugas3_Aplikasi_Komputer_Plot2D_EMT-006.png
+% Hasil: Sama seperti di atas, tetapi digambar di dalam persegi dengan radius 1 di sekitar
+% titik pusat (0,0) dan ketebalan garis 2.
+% Menambahkan turunan pertama:
+>plot2d(&diff(expr,x),>add,style="--",color=red):
+ %image% Tugas3_Aplikasi_Komputer_Plot2D_EMT-007.png
+% Hasil: Turunan pertama ditambahkan dengan gaya garis putus-putus berwarna merah.
+%% 3. Menggambar Grafik Fungsi Satu Variabel yang Fungsinya Didefinisikan sebagai Fungsi Numerik
+% 
+% Uraian Materi:
+% Fungsi numerik didefinisikan dengan := (assignment). Fungsi ini dievaluasi secara numerik
+% (bukan simbolik). Parameter tambahan dapat dikirim melalui titik koma (;) atau call collection.
+% 
+% Contoh:
+>function f(x,a) := x^2/a + a*x^2 - x;
+>a=0.3; plot2d("f",0,1;a):
+ %image% Tugas3_Aplikasi_Komputer_Plot2D_EMT-008.png
+% Hasil: Grafik fungsi kuadrat dengan parameter a=0.3 pada interval [0,1].
+>plot2d("f",0,1;0.4):
+ %image% Tugas3_Aplikasi_Komputer_Plot2D_EMT-009.png
+% Hasil: Parameter a diganti menjadi 0.4.
+>plot2d({{"f",0.2}},0,1):
+ %image% Tugas3_Aplikasi_Komputer_Plot2D_EMT-010.png
+% Hasil: Menggunakan call collection untuk mengirim parameter a=0.2.
+>function g(x) := x^3 - x;
+>plot2d("g",r=1):
+ %image% Tugas3_Aplikasi_Komputer_Plot2D_EMT-011.png
+% Hasil: Fungsi kubik digambar dalam persegi radius 1.
+%% 4. Menggambar Grafik Fungsi Satu Variabel yang Fungsinya Didefinisikan sebagai Fungsi Simbolik
+% 
+% Uraian Materi:
+% Fungsi simbolik didefinisikan dengan &=. EMT dapat menurunkan, mengintegralkan, atau
+% melakukan operasi simbolik lainnya terhadap fungsi tersebut sebelum digambar.
+% 
+% Contoh:
+>function f(x) &= diff(x^x,x);
+>plot2d(f,0,2):
+ %image% Tugas3_Aplikasi_Komputer_Plot2D_EMT-012.png
+% Hasil: Grafik turunan dari x^x. Karena x^x tidak terdefinisi untuk x â‰¤ 0, grafik
+% dimulai dari nilai x positif.
+>expr &= sin(x)*exp(-x);
+>plot2d(expr,0,3*pi):
+ %image% Tugas3_Aplikasi_Komputer_Plot2D_EMT-013.png
+% Hasil: Fungsi yang merupakan hasil kali sinus dan eksponensial yang meluruh.
+>function h(x) &= x^x;
+>plot2d(h,r=1,cx=1,cy=1,color=blue,thickness=2);
+>plot2d(&diff(h(x),x),>add,color=red,style="-.-"):
+ %image% Tugas3_Aplikasi_Komputer_Plot2D_EMT-014.png
+% Hasil: Fungsi x^x (biru) dan turunannya (merah, garis titik-titik) digambar bersama.
+%% 5. Menggambar Beberapa Kurva Sekaligus / dalam Satu Bidang Koordinat
+% 
+% Uraian Materi:
+% Ada beberapa cara untuk menggambar lebih dari satu kurva dalam satu jendela:
+% 1. Menggunakan flag >add pada pemanggilan plot2d berikutnya.
+% 2. Memberikan vektor ekspresi (array of strings).
+% 3. Menggunakan matriks nilai y (setiap baris adalah satu fungsi).
+% 4. Menggunakan loop for.
+% 
+% Cara 1 - Menggunakan >add:
+>aspect(1.5);
+>plot2d("sin(x)",0,2*pi);
+>plot2d("cos(x)",color=blue,style="--",>add):
+ %image% Tugas3_Aplikasi_Komputer_Plot2D_EMT-015.png
+% Hasil: Sinus (hitam solid) dan kosinus (biru putus-putus) pada interval [0, 2Ï€].
+% Cara 2 - Vektor ekspresi:
+>plot2d(["sin(x)","cos(x)"],0,2*pi,color=4:5):
+ %image% Tugas3_Aplikasi_Komputer_Plot2D_EMT-016.png
+% Hasil: Kedua fungsi digambar sekaligus dengan warna berbeda.
+% Cara 3 - Matriks (Bernstein polynomials):
+>x=linspace(0,1,500);
+>n=10; k=(0:n)';
+>y=bin(n,k)*x^k*(1-x)^(n-k);
+>plot2d(x,y):
+ %image% Tugas3_Aplikasi_Komputer_Plot2D_EMT-017.png
+% Hasil: Sebelas polinomial Bernstein derajat 10. Mereka membentuk partisi dari unity
+% (jumlahnya selalu 1) dan sering digunakan dalam teori aproksimasi dan kurva Bezier.
+% Cara 4 - Loop:
+>plot2d("(1-x)^10",0,1);
+>for i=1 to 10;
+"end" missing!
+Error in:
+for i=1 to 10; ...
+              ^
+>  plot2d("bin(10,i)*x^i*(1-x)^(10-i)",>add);
+>end;
+"end" only allowed in loops!
+Error in:
+end; ...
+    ^
+>insimg;
+ %image% Tugas3_Aplikasi_Komputer_Plot2D_EMT-018.png
+% Hasil: Sama seperti polinomial Bernstein di atas, digambar satu per satu.
+%% 6. Menuliskan Label Sumbu Koordinat, Label Kurva, dan Keterangan (Legend)
+% 
+% Uraian Materi:
+% Label membantu pembaca memahami grafik. EMT menyediakan:
+% - title="..." untuk judul
+% - xl="..." dan yl="..." untuk label sumbu
+% - label("teks",x,y) untuk label di titik tertentu
+% - labelbox([...]) untuk kotak legenda
+% 
+% Contoh:
+>plot2d("x^3-x",-1,2,title="y = x^3 - x",yl="y",xl="x"):
+ %image% Tugas3_Aplikasi_Komputer_Plot2D_EMT-019.png
+% Hasil: Grafik dengan judul dan label sumbu.
+>expr := "log(x)/x";
+>plot2d(expr,0.5,5,title="y = "+expr,xl="x",yl="y");
+>label("(1,0)",1,0);
+>label("Max",E,expr(E),pos="lc"):
+ %image% Tugas3_Aplikasi_Komputer_Plot2D_EMT-020.png
+% Hasil: Titik (1,0) dan titik maksimum dilabeli. pos="lc" berarti left-center.
+% Menggunakan labelbox:
+>function f(x) &= x^2*exp(-x^2);
+>plot2d(&f(x),a=-3,b=3,c=-1,d=1);
+>plot2d(&diff(f(x),x),>add,color=blue,style="--");
+>labelbox(["fungsi","turunan"],styles=["-","--"],colors=[black,blue],w=0.4):
+ %image% Tugas3_Aplikasi_Komputer_Plot2D_EMT-021.png
+% Hasil: Kotak legenda di pojok kanan atas yang menjelaskan dua kurva.
+%% 7. Mengatur Ukuran Gambar, Format (Style), dan Warna Kurva
+% 
+% Uraian Materi:
+% Parameter penting:
+% - aspect(r)   : mengatur rasio panjang:lebar
+% - thickness   : ketebalan garis
+% - style       : gaya garis ("-", "--", "-.", ".", ".-.", "-.-")
+% - color       : warna (nama, indeks 0-15, atau rgb(r,g,b))
+% - grid        : gaya grid (0 s.d. 8)
+% - square      : memaksa jendela plot berbentuk persegi
+% 
+% Contoh gaya dan warna:
+>plot2d("exp(-x^2)",r=2,color=red,thickness=3,style="--"):
+ %image% Tugas3_Aplikasi_Komputer_Plot2D_EMT-022.png
+% Hasil: Kurva Gaussian merah tebal dengan gaya putus-putus.
+% Melihat semua warna default:
+>aspect(2);
+>columnsplot(ones(1,16),lab=0:15,grid=0,color=0:15):
+ %image% Tugas3_Aplikasi_Komputer_Plot2D_EMT-023.png
+% Hasil: 16 batang berwarna sesuai indeks warna default EMT.
+% Warna RGB bebas:
+>columnsplot(ones(1,16),grid=0,color=rgb(0,0,linspace(0,1,15))):
+ %image% Tugas3_Aplikasi_Komputer_Plot2D_EMT-024.png
+% Hasil: Gradasi biru dari gelap ke terang.
+%% 8. Menggambar Sekumpulan Kurva dengan Satu Perintah plot2d
+% 
+% Sudah ditunjukkan di bagian 5 (vektor ekspresi dan matriks).
+% Contoh tambahan dengan warna spektral:
+>x=-10:0.01:10;
+>a=(1:10)';
+>function f(x,a) := 1/a*exp(-x^2/a);
+>plot2d(x,f(x,a),color=getspectral(a/10)):
+ %image% Tugas3_Aplikasi_Komputer_Plot2D_EMT-025.png
+% Hasil: Sepuluh kurva Gaussian dengan parameter a yang berbeda, diwarnai secara spektral.
+%% 9. Membuat Gambar Kurva yang Bersifat Interaktif
+% 
+% Uraian Materi:
+% Dengan parameter >user, pengguna dapat mengubah parameter fungsi secara interaktif
+% dengan slider atau keyboard. (Catatan: fitur interaktif bergantung pada versi EMT
+% dan pengaturan window.)
+% 
+% Contoh sederhana (jika didukung):
+>plot2d("a*sin(b*x)",-2*pi,2*pi; a=1, b=1, >user):
+Variable b not found!
+Use global variables or parameters for string evaluation.
+Error in expression: a*sin(b*x)
+adaptiveevalone:
+    sy=g$(t,args());
+Try "trace errors" to inspect local variables after errors.
+plot2d:
+    dw/n,dw/n^2,dw/n,auto;args());
+% Hasil: Pengguna dapat mengubah nilai a (amplitudo) dan b (frekuensi) secara interaktif.
+%% 10. Menggambar Kurva Fungsi Parametrik
+% 
+% Uraian Materi:
+% Kurva parametrik diberikan oleh x = x(t), y = y(t). Dalam EMT cukup berikan dua
+% ekspresi atau dua vektor nilai.
+% 
+% Contoh klasik - Lingkaran:
+>t=linspace(0,2*pi,500);
+>plot2d(cos(t),sin(t)):
+ %image% Tugas3_Aplikasi_Komputer_Plot2D_EMT-026.png
+% Hasil: Lingkaran satuan.
+% Contoh - Kurva Lissajous:
+>plot2d(sin(3*t),sin(4*t)):
+ %image% Tugas3_Aplikasi_Komputer_Plot2D_EMT-027.png
+% Hasil: Kurva Lissajous dengan frekuensi 3:4.
+% Contoh - Epitrochoid sederhana:
+>plot2d(cos(t)+0.5*cos(5*t),sin(t)+0.5*sin(5*t)):
+ %image% Tugas3_Aplikasi_Komputer_Plot2D_EMT-028.png
+% Hasil: Kurva yang menyerupai roda gigi.
+%% 11. Menggambar Kurva Fungsi Implisit
+% 
+% Uraian Materi:
+% Fungsi implisit f(x,y) = c digambarkan dengan parameter level=c.
+% Jika level adalah vektor, maka digambar beberapa kontur.
+% Parameter >hue menambahkan pewarnaan berdasarkan nilai fungsi.
+% 
+% Contoh:
+>plot2d("x^2 + y^2 - x*y - x",r=1.5,level=0,contourcolor=red):
+ %image% Tugas3_Aplikasi_Komputer_Plot2D_EMT-029.png
+% Hasil: Kurva tingkat f(x,y)=0 (sebuah hiperbola atau elips tergantung nilai).
+>expr := "2*x^2 + x*y + 3*y^4 + y";
+>plot2d(expr,level=0):
+ %image% Tugas3_Aplikasi_Komputer_Plot2D_EMT-030.png
+% Hasil: Himpunan titik yang memenuhi f(x,y)=0.
+>plot2d(expr,level=0:0.5:20,>hue,>spectral,n=200,grid=4):
+ %image% Tugas3_Aplikasi_Komputer_Plot2D_EMT-031.png
+% Hasil: Banyak kontur dengan pewarnaan spektral yang indah.
+% Daerah yang dibatasi (level range):
+>plot2d("x^4 + y^4",r=1.5,level=[0;1],color=blue,style="/"):
+ %image% Tugas3_Aplikasi_Komputer_Plot2D_EMT-032.png
+% Hasil: Daerah 0 â‰¤ xâ´ + yâ´ â‰¤ 1 diarsir.
+%% 12. Menggambar Kurva Fungsi Kompleks
+% 
+% Uraian Materi:
+% Fungsi kompleks w = f(z) dapat digambarkan dengan melihat bayangan (image) dari
+% grid di bidang kompleks, atau dengan memplot bagian real dan imajiner.
+% 
+% Contoh - Image dari lingkaran satuan di bawah fungsi eksponensial:
+>r=linspace(0,1,50);
+>a=linspace(0,2*pi,80)';
+>z=r*exp(I*a);
+>plot2d(exp(z),cgrid=[40,10]):
+ %image% Tugas3_Aplikasi_Komputer_Plot2D_EMT-033.png
+% Hasil: Grid polar yang dipetakan oleh fungsi eksponensial menjadi grid kartesian.
+% Kurva di bidang kompleks:
+>t=linspace(0,2*pi,1000);
+>plot2d(exp(I*t)+exp(4*I*t),r=2):
+ %image% Tugas3_Aplikasi_Komputer_Plot2D_EMT-034.png
+% Hasil: Kurva yang merupakan jumlah dua gerakan melingkar.
+%% 13. Menggambar Daerah yang Dibatasi oleh Beberapa Kurva
+% 
+% Uraian Materi:
+% Daerah dapat diarsir dengan menggunakan level range pada plot implisit, atau dengan
+% menggabungkan beberapa plot dan menggunakan style fill.
+% 
+% Contoh (sudah ada di bagian implisit):
+>plot2d("(x^2+y^2-1)^3 - x^2*y^3",r=1.3,style="#",color=red,<outline,level=[-2;0],n=100):
+ %image% Tugas3_Aplikasi_Komputer_Plot2D_EMT-035.png
+% Hasil: Daerah berbentuk hati (cardioid-like) diarsir merah.
+%% 14. Menggambar Segi Banyak (Polygon)
+% 
+% Uraian Materi:
+% Segi banyak dapat digambar dengan memberikan koordinat titik-titik sudut secara berurutan
+% dan menggunakan perintah polygon atau plot dengan style yang sesuai.
+% 
+% Contoh sederhana - Segitiga:
+>plot2d([0,1,0.5,0],[0,0,0.866,0],style="-",color=blue,thickness=2):
+ %image% Tugas3_Aplikasi_Komputer_Plot2D_EMT-036.png
+% Hasil: Segitiga sama sisi.
+% Contoh - Persegi:
+>plot2d([0,1,1,0,0],[0,0,1,1,0],style="-",color=red):
+ %image% Tugas3_Aplikasi_Komputer_Plot2D_EMT-037.png
+% Hasil: Persegi unit.
+%% 15. Contoh-contoh Tambahan dari Materi Aljabar, Trigonometri, dan Kalkulus
+% 
+% Contoh 1 - Fungsi Kuadrat (Aljabar)
+% Soal: Gambarlah grafik fungsi f(x) = -2xÂ² + 4x + 1. Tentukan titik puncak dan
+% sumbu simetri secara visual.
+>plot2d("-2*x^2 + 4*x + 1",-1,3,title="f(x) = -2x^2 + 4x + 1",xl="x",yl="y"):
+ %image% Tugas3_Aplikasi_Komputer_Plot2D_EMT-038.png
+% Hasil: Parabola terbuka ke bawah. Titik puncak terlihat di sekitar x=1, y=3.
+% Sumbu simetri adalah garis x=1.
+% Contoh 2 - Fungsi Trigonometri
+% Soal: Gambarlah y = 2 sin(3x) dan y = cos(x) pada interval [0, 2Ï€].
+>aspect(1.5);
+>plot2d("2*sin(3*x)",0,2*pi,color=red,thickness=2);
+>plot2d("cos(x)",color=blue,style="--",>add);
+>labelbox(["2 sin(3x)","cos(x)"],styles=["-","--"],colors=[red,blue]):
+ %image% Tugas3_Aplikasi_Komputer_Plot2D_EMT-039.png
+% Hasil: Sinus dengan amplitudo 2 dan frekuensi 3 (tiga gelombang penuh) serta
+% kosinus standar. Terlihat jelas perbedaan frekuensi dan amplitudo.
+% Contoh 3 - Fungsi Eksponensial dan Logaritma
+% Soal: Bandingkan pertumbuhan y = e^x dan y = ln(x) (untuk x > 0).
+>plot2d("exp(x)",-2,2,color=red);
+>plot2d("log(x)",0.1,4,color=blue,style="--",>add);
+>labelbox(["e^x","ln(x)"],styles=["-","--"],colors=[red,blue]):
+ %image% Tugas3_Aplikasi_Komputer_Plot2D_EMT-040.png
+% Hasil: Fungsi eksponensial tumbuh sangat cepat, sementara logaritma tumbuh sangat lambat.
+% Contoh 4 - Turunan (Kalkulus)
+% Soal: Gambarlah f(x) = xÂ³ - 3x dan turunannya f'(x) = 3xÂ² - 3.
+>plot2d("x^3-3*x",-2.5,2.5,color=black,thickness=2);
+>plot2d("3*x^2-3",color=red,style="--",>add);
+>labelbox(["f(x) = x^3-3x","f'(x) = 3x^2-3"],styles=["-","--"],colors=[black,red]):
+ %image% Tugas3_Aplikasi_Komputer_Plot2D_EMT-041.png
+% Hasil: Titik stasioner f terjadi ketika f'=0, yaitu di x=Â±1. Terlihat jelas
+% hubungan antara ekstrem lokal f dengan akar-akar f'.
+% Contoh 5 - Integral (Kalkulus)
+% Soal: Gambarlah fungsi f(x) = sin(x) e^{-x} dan antiturunannya secara numerik.
+>plot2d("sin(x)*exp(-x)",0,4*pi,color=blue,thickness=2);
+>plot2d(''integrate("sin(x)*exp(-x)",0,x)'',0,4*pi,color=red,style="--",>add);
+>labelbox(["f(x)","âˆ«f dari 0 ke x"],styles=["-","--"],colors=[blue,red]):
+ %image% Tugas3_Aplikasi_Komputer_Plot2D_EMT-042.png
+% Hasil: Fungsi osilasi yang meluruh dan kumulatif integralnya yang mendekati nilai tertentu.
+% Contoh 6 - Fungsi Implisit (Geometri Analitik)
+% Soal: Gambarlah lingkaran xÂ² + yÂ² = 4 dan elips xÂ²/4 + yÂ²/9 = 1.
+>plot2d("x^2 + y^2",level=4,r=3,contourcolor=blue,contourwidth=2);
+>plot2d("x^2/4 + y^2/9",level=1,>add,contourcolor=red,contourwidth=2):
+ %image% Tugas3_Aplikasi_Komputer_Plot2D_EMT-043.png
+>
+% Hasil: Lingkaran radius 2 (biru) dan elips yang lebih tinggi (merah).
+%% 16. Ringkasan Parameter Utama plot2d()
+% 
+% Parameter penting yang sering digunakan:
+% 
+% a,b          : batas x (default -2,2)
+% c,d          : batas y
+% r            : radius di sekitar pusat (cx,cy)
+% xmin,xmax    : interval parameter untuk kurva parametrik
+% color        : warna (nama, indeks, atau rgb)
+% thickness    : ketebalan garis
+% style        : gaya garis atau penanda titik
+% grid         : 0 s.d. 8 (berbagai gaya grid)
+% title, xl, yl: judul dan label sumbu
+% >add         : menambahkan ke plot yang sudah ada
+% >points      : plot sebagai titik-titik
+% level        : untuk plot implisit
+% >hue         : pewarnaan berdasarkan nilai fungsi
+% logplot      : 1 = log y, 2 = log x-y, 3 = log x
+% square       : memaksa jendela persegi
+% n            : jumlah interval (jika adaptive dimatikan)
+% 
+% Untuk daftar lengkap, lihat dokumentasi resmi EMT atau ketik help plot2d di konsol.

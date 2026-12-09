@@ -1,0 +1,284 @@
+﻿% =====================================================================
+% TUGAS 6 APLIKASI KOMPUTER
+% Visualisasi dan Perhitungan Geometri dengan Euler Math Toolbox (EMT)
+% =====================================================================
+% 
+% Nama   	 : Nafiisah Selviana Hakim
+% NIM   	 : 25030630075
+% Prodi dan Kelas: Matematika E
+% 
+% =====================================================================
+
+
+% 1. Memuat Pustaka Geometri dan Fungsi-fungsi Dasar
+% 
+% Uraian Materi (Teori):
+% Geometri analitik menghubungkan geometri dengan aljabar melalui sistem koordinat.
+% EMT menyediakan pustaka geometry.e yang berisi fungsi untuk:
+% - Menggambar titik, ruas garis, garis, lingkaran, label
+% - Menghitung jarak, sudut, luas, titik potong, garis tegak lurus, garis sejajar
+% - Lingkaran luar (circumcircle) dan lingkaran dalam (incircle)
+% - Perhitungan numerik maupun simbolik (melalui Maxima)
+% 
+% Langkah pertama selalu memuat pustaka:
+
+>load geometry
+Numerical and symbolic geometry.
+% 2. Fungsi-fungsi untuk Menggambar Objek Geometri
+% 
+% Daftar fungsi penting:
+% - setPlotRange(x1,x2,y1,y2) atau setPlotRange(r)
+% - plotPoint(P, "label")
+% - plotSegment(A,B, "label", d)
+% - plotLine(g, "label", d)
+% - plotCircle(c, "label")
+% - plotLabel(label, P, V, d)
+% 3. Fungsi-fungsi Geometri Analitik
+% 
+% Fungsi penting:
+% - lineThrough(A,B)           : garis melalui A dan B â†’ [a,b,c] artinya ax+by=c
+% - perpendicular(A,g)         : garis melalui A tegak lurus g
+% - parallel(A,g)              : garis melalui A sejajar g
+% - lineIntersection(g,h)      : titik potong dua garis
+% - projectToLine(A,g)         : proyeksi titik A ke garis g
+% - distance(A,B)              : jarak dua titik
+% - areaTriangle(A,B,C)        : luas segitiga
+% - computeAngle(A,B,C)        : besar sudut âˆ ABC
+% - angleBisector(A,B,C)       : garis bagi sudut âˆ ABC
+% - circleWithCenter(A,r)      : lingkaran pusat A jari-jari r
+% - circleThrough(A,B,C)       : lingkaran melalui tiga titik
+% - lineCircleIntersections(g,c)
+% - circleCircleIntersections(c1,c2)
+% - middlePerpendicular(A,B)   : garis sumbu (perpendicular bisector)
+% 4. Contoh 1: Luas, Lingkaran Luar, dan Lingkaran Dalam Segitiga
+% 
+% Uraian Materi:
+% - Luas segitiga dapat dihitung dengan rumus Â½ Ã— alas Ã— tinggi atau rumus determinan.
+% - Lingkaran luar (circumcircle) adalah lingkaran yang melalui ketiga titik sudut.
+% - Lingkaran dalam (incircle) adalah lingkaran yang menyinggung ketiga sisi.
+%   Pusatnya adalah titik potong garis-garis bagi sudut (incenter).
+>setPlotRange(-0.5,2.5,-0.5,2.5);
+>A=[1,0]; plotPoint(A,"A");
+>B=[0,1]; plotPoint(B,"B");
+>C=[2,2]; plotPoint(C,"C");
+>plotSegment(A,B,"c");
+>plotSegment(B,C,"a");
+>plotSegment(A,C,"b");
+% Garis BC dan garis tegak lurus dari A ke BC (tinggi)
+>h = perpendicular(A, lineThrough(B,C));
+>D = lineIntersection(h, lineThrough(B,C));
+>plotPoint(D, value=1);
+>aspect(1); plotSegment(A,D):
+ %image% Tugas6_Aplikasi_Komputer_Geometri_EMT-001.png
+% Hasil: Segitiga ABC dengan tinggi AD.
+% Menghitung luas
+>norm(A-D)*norm(B-C)/2
+1.5
+>areaTriangle(A,B,C)
+1.5
+% Sudut di C
+>degprint(computeAngle(B,C,A))
+36°52'11.63''
+% Lingkaran luar
+>c = circleThrough(A,B,C);
+>R = getCircleRadius(c);
+>O = getCircleCenter(c);
+>plotPoint(O,"O");
+>plotCircle(c,"Lingkaran luar"):
+ %image% Tugas6_Aplikasi_Komputer_Geometri_EMT-002.png
+% Hasil: Lingkaran luar dengan pusat O dan jari-jari R â‰ˆ 1.1785
+>O, R
+[1.16667,  1.16667]
+1.17851130198
+% Lingkaran dalam
+>l = angleBisector(A,C,B);
+>g = angleBisector(C,A,B);
+>P = lineIntersection(l,g);
+>color(5); plotLine(l); plotLine(g); color(1);
+>plotPoint(P,"P");
+>r = norm(P - projectToLine(P, lineThrough(A,B)));
+>plotCircle(circleWithCenter(P,r),"Lingkaran dalam"):
+ %image% Tugas6_Aplikasi_Komputer_Geometri_EMT-003.png
+% Hasil: Lingkaran dalam dengan pusat P (incenter) dan jari-jari r â‰ˆ 0.5097
+% 5. Geometri Simbolik
+% 
+% Uraian Materi:
+% Dengan Maxima, perhitungan geometri dapat dilakukan secara eksak (simbolik).
+% Titik, garis, dan lingkaran didefinisikan dengan &=.
+>A &= [1,0]; B &= [0,1]; C &= [2,2];
+>c &= lineThrough(B,C);
+>$getLineEquation(c,x,y)
+ %image% Tugas6_Aplikasi_Komputer_Geometri_EMT-004.png
+% // latex: 2\,y-x=2
+% Hasil: persamaan garis BC
+>h &= perpendicular(A, lineThrough(B,C));
+>Q &= lineIntersection(c,h);
+>$distance(A,Q)
+ %image% Tugas6_Aplikasi_Komputer_Geometri_EMT-005.png
+% // latex: \frac{3}{\sqrt{5}}
+>cc &= circleThrough(A,B,C);
+>$getCircleRadius(cc)
+ %image% Tugas6_Aplikasi_Komputer_Geometri_EMT-006.png
+% // latex: \frac{5}{3\,\sqrt{2}}
+>$computeAngle(A,C,B)
+ %image% Tugas6_Aplikasi_Komputer_Geometri_EMT-007.png
+% // latex: \arccos \left(\frac{4}{5}\right)
+% 6. Perpotongan Garis dan Lingkaran
+% 
+% Contoh:
+>A &:= [1,0]; c = circleWithCenter(A,4);
+>B &:= [1,2]; C &:= [2,1]; l = lineThrough(B,C);
+>setPlotRange(5); plotCircle(c); plotLine(l);
+>{P1,P2,f} = lineCircleIntersections(l,c);
+>P1, P2, f
+[4.64575,  -1.64575]
+[-0.645751,  3.64575]
+2
+% Hasil: Dua titik potong dan f=2 (jumlah titik potong)
+>plotPoint(P1); plotPoint(P2):
+ %image% Tugas6_Aplikasi_Komputer_Geometri_EMT-008.png
+% Hasil: Visualisasi dua titik potong garis dan lingkaran.
+% Versi simbolik:
+>c &= circleWithCenter(A,4);
+>l &= lineThrough(B,C);
+>$lineCircleIntersections(l,c) | radcan
+ %image% Tugas6_Aplikasi_Komputer_Geometri_EMT-009.png
+% // latex: \left[ \left[ \sqrt{7}+2 , 1-\sqrt{7} \right]  , \left[ 2-\sqrt{7}   , \sqrt{7}+1 \right]  \right] 
+% Hasil: Titik potong dalam bentuk eksak (dengan âˆš7)
+% 7. Garis Sumbu (Perpendicular Bisector)
+% 
+% Cara geometris membuat garis sumbu AB:
+% 1. Gambar lingkaran pusat A melalui B
+% 2. Gambar lingkaran pusat B melalui A
+% 3. Hubungkan kedua titik potong â†’ garis sumbu AB
+>A=[2,2]; B=[-1,-2];
+>c1 = circleWithCenter(A, distance(A,B));
+>c2 = circleWithCenter(B, distance(A,B));
+>{P1,P2,f} = circleCircleIntersections(c1,c2);
+>l = lineThrough(P1,P2);
+>setPlotRange(5);
+>plotCircle(c1); plotCircle(c2);
+>plotPoint(A); plotPoint(B); plotSegment(A,B); plotLine(l):
+ %image% Tugas6_Aplikasi_Komputer_Geometri_EMT-010.png
+% Hasil: Garis sumbu AB yang tegak lurus dan melalui titik tengah.
+% Pembuktian simbolik bahwa garis sumbu tegak lurus AB:
+>A &= [a1,a2]; B &= [b1,b2];
+>$solve(getLineEquation(middlePerpendicular(A,B),x,y),y)
+ %image% Tugas6_Aplikasi_Komputer_Geometri_EMT-011.png
+% // latex: \left[ y=\frac{-\left(2\,{\it b_1}-2\,{\it a_1}\right)\,x+{\it b_2}  ^2+{\it b_1}^2-{\it a_2}^2-{\it a_1}^2}{2\,{\it b_2}-2\,{\it a_2}}   \right] 
+% Hasil: Persamaan garis sumbu (sama dengan hasil konstruksi lingkaran)
+% 8. Rumus Heron
+% 
+% Uraian Materi:
+% Luas segitiga dengan sisi a, b, c adalah:
+% latex: L = \sqrt{s(s-a)(s-b)(s-c)} \quad \text{dengan} \quad s = \frac{a+b+c}{2}
+% 
+% Atau:
+% latex: L = \frac{1}{4}\sqrt{(a+b+c)(b+c-a)(a+c-b)(a+b-c)}
+% Pembuktian dengan koordinat:
+% Letakkan C di (0,0), B di (a,0), A di (x,y).
+% Maka L = (1/2)*a*y
+% Dengan menyelesaikan sistem xÂ²+yÂ²=bÂ² dan (x-a)Â²+yÂ²=cÂ² diperoleh y, lalu disubstitusi.
+>setPlotRange(-1,10,-1,8);
+>plotPoint([0,0],"C(0,0)"); plotPoint([5.5,0],"B(a,0)"); plotPoint([7.5,6],"A(x,y)");
+>plotSegment([0,0],[5.5,0],"a",25);
+>plotSegment([5.5,0],[7.5,6],"c",15);
+>plotSegment([0,0],[7.5,6],"b",25);
+>plotSegment([7.5,6],[7.5,0],"y",25):
+ %image% Tugas6_Aplikasi_Komputer_Geometri_EMT-012.png
+% Hasil: Ilustrasi penempatan segitiga untuk menurunkan rumus Heron.
+% 9. Contoh Tambahan: Segitiga dan Sifat-sifatnya
+% 
+% Soal 1: Diberikan segitiga dengan titik A(0,0), B(6,0), C(1,4).
+% a. Hitung luasnya
+% b. Tentukan persamaan ketiga sisi
+% c. Tentukan pusat dan jari-jari lingkaran luar
+% d. Tentukan pusat dan jari-jari lingkaran dalam
+>A=[0,0]; B=[6,0]; C=[1,4];
+>setPlotRange(-1,7,-1,5);
+>plotPoint(A,"A"); plotPoint(B,"B"); plotPoint(C,"C");
+>plotSegment(A,B); plotSegment(B,C); plotSegment(A,C);
+>areaTriangle(A,B,C)
+12
+>c = circleThrough(A,B,C);
+>O = getCircleCenter(c); R = getCircleRadius(c);
+>plotPoint(O,"O"); plotCircle(c);
+>O, R
+[3,  1.375]
+3.30009469561
+% Hasil: Pusat dan jari-jari lingkaran luar
+>l1 = angleBisector(B,A,C);
+>l2 = angleBisector(A,B,C);
+>P = lineIntersection(l1,l2);
+>r = distance(P, projectToLine(P, lineThrough(A,B)));
+>plotPoint(P,"I"); plotCircle(circleWithCenter(P,r));
+% Hasil: Lingkaran dalam
+% 10. Geometri Bola (Spherical Geometry) - Contoh Bumi
+% 
+% Uraian Materi:
+% Jarak terpendek di permukaan bumi mengikuti great circle.
+% EMT menyediakan pustaka spherical.e untuk perhitungan geografis.
+>load "spherical.e";
+% Koordinat FMIPA UNY, Solo, Semarang
+>FMIPA = [rad(-7,-46.467), rad(110,23.05)];
+>Solo = [rad(-7,-34.333), rad(110,49.683)];
+>Semarang = [rad(-6,-59.05), rad(110,24.533)];
+>sposprint(FMIPA)
+S 7°46.467' E 110°23.050'
+>esdist(FMIPA, Semarang)->" km"
+88.0114026318 km
+>esarea(Solo, FMIPA, Semarang)->" km^2"
+2123.64310526 km^2
+% Jarak Tugu Jogja ke Monas
+>Tugu = [-7.7833Â°, 110.3661Â°];
+Variable Â not found!
+Error in degree
+Error in:
+Tugu = [-7.7833Â°, 110.3661Â°]; ...
+                 ^
+>Monas = [-6.175Â°, 106.811944Â°];
+Variable Â not found!
+Error in degree
+Error in:
+Monas = [-6.175Â°, 106.811944Â°]; ...
+                 ^
+>esdist(Tugu, Monas)->" km"
+Variable or function Tugu not found.
+Error in:
+esdist(Tugu, Monas)->" km" ...
+           ^
+>degprint(esdir(Tugu, Monas))
+Variable or function Tugu not found.
+Error in:
+degprint(esdir(Tugu, Monas)) ...
+                   ^
+>
+% 11. Latihan yang Direkomendasikan
+% 
+% 1. Gambar segi-n beraturan dengan pusat O, n sisi, dan jari-jari r.
+%    Petunjuk: sudut pusat = 360Â°/n. Gunakan rotasi vektor.
+% 
+% 2. Gambar parabola yang melalui tiga titik yang diketahui.
+%    Petunjuk: misalkan y = axÂ² + bx + c, susun SPL, selesaikan.
+% 
+% 3. Periksa apakah segi-empat ABCD adalah segi-empat garis singgung
+%    (memiliki lingkaran dalam). Syarat: jumlah sisi berhadapan sama.
+% 
+% 4. Gambar elips jika diketahui dua fokus P dan Q serta jumlah jarak konstan.
+% 
+% 5. Gambar hiperbola jika diketahui dua fokus dan selisih jarak konstan.
+% 12. Ringkasan Perintah Penting
+% 
+% load geometry
+% setPlotRange(...)
+% plotPoint, plotSegment, plotLine, plotCircle
+% lineThrough, perpendicular, parallel, lineIntersection
+% distance, areaTriangle, computeAngle, angleBisector
+% circleWithCenter, circleThrough, getCircleCenter, getCircleRadius
+% lineCircleIntersections, circleCircleIntersections
+% middlePerpendicular
+% 
+% Untuk simbolik: gunakan &= dan perintah Maxima ($...)
+% 
+% Untuk geometri bola: load "spherical.e"
+%   sposprint, esdist, esdir, esarea, navigate, dll.

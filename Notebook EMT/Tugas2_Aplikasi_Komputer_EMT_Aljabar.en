@@ -1,0 +1,714 @@
+﻿% =============================================================================
+% TUGAS 6 APLIKASI KOMPUTER
+% Perhitungan Aljabar dengan Euler Math Toolbox (EMT)
+% =============================================================================
+% 
+% Nama   	 : Nafiisah Selviana Hakim
+% NIM   	 : 25030630075
+% Prodi dan Kelas: Matematika E
+% 
+% ==============================================================================
+% BAGIAN 1. CONTOH DASAR OPERASI ALJABAR
+% ==============================================================================
+% 
+% 1.1 Menyederhanakan Bentuk Aljabar
+% 
+% Contoh:
+% latex: 6x^{-3}y^{5} \times (-7x^{2}y^{-9})
+% 
+>$&6*x^(-3)*y^5*-7*x^2*y^(-9)
+ %image% Tugas2_Aplikasi_Komputer_EMT_Aljabar-001.png
+% // latex: -\frac{42}{x\,y^4}
+% 
+% Penjelasan: Eksponen variabel yang sama dijumlahkan menurut hukum eksponen.
+% Koefisien 6 dan -7 dikalikan menghasilkan -42. Eksponen x: -3+2 = -1,
+% sehingga muncul di penyebut. Eksponen y: 5+(-9) = -4, juga di penyebut.
+% 
+% 1.2 Menjabarkan Bentuk Aljabar
+% 
+% Contoh:
+% latex: (6x^{-3}+y^{5})(-7x^{2}-y^{-9})
+% 
+>$&showev('expand((6*x^(-3)+y^5)*(-7*x^2-y^(-9)))')
+Maxima said:
+incorrect syntax: ' is not an infix operator
+)*(-7*x^2-y^(-9)))')
+                  ^
+
+Error in:
+... &showev('expand((6*x^(-3)+y^5)*(-7*x^2-y^(-9)))') ...
+                                                     ^
+% 
+% Penjelasan: Setiap suku pada faktor pertama dikalikan dengan setiap suku
+% pada faktor kedua, kemudian hasilnya disederhanakan.
+% 
+% ==============================================================================
+% BAGIAN 2. BARIS PERINTAH (COMMAND LINE) EMT
+% ==============================================================================
+% 
+% Baris perintah pada Euler terdiri atas satu atau beberapa perintah Euler
+% yang diakhiri dengan titik koma ";" atau koma ",". Titik koma mencegah
+% pencetakan hasil. Koma setelah perintah terakhir dapat dihilangkan.
+% 
+% Contoh berikut hanya mencetak hasil ekspresi, bukan hasil penugasan
+% atau perintah format.
+% 
+>r:=2; h:=4; pi*r^2*h/3
+16.7551608191
+% 
+% (merupakan volume kerucut dengan jari-jari 2 dan tinggi 4)
+% 
+% Perintah harus dipisahkan dengan spasi. Baris berikut mencetak dua hasil.
+% 
+>pi*2*r*h, %+2*pi*r*h // Tanda % menyatakan hasil perhitungan terakhir sebelumnya
+50.2654824574
+100.530964915
+% 
+% Baris perintah dieksekusi sesuai urutan saat tombol return ditekan.
+% Nilai baru diperoleh setiap kali baris kedua dieksekusi.
+% 
+>x := 1;
+>x := cos(x) // nilai cosinus (x dalam radian)
+0.540302305868
+% 
+>x := cos(x)
+0.857553215846
+% 
+% Jika dua baris dihubungkan dengan "...", kedua baris selalu dieksekusi
+% secara bersamaan.
+% 
+>x := 1.5; ...
+>x := (x+2/x)/2, x := (x+2/x)/2, x := (x+2/x)/2,
+1.41666666667
+1.41421568627
+1.41421356237
+% 
+% Cara ini juga berguna untuk membagi perintah panjang ke dalam beberapa baris.
+% Tekan Ctrl+Return untuk membagi baris, atau Ctrl+Back untuk menggabungkan.
+% 
+% Untuk melipat semua multi-baris tekan Ctrl+L. Baris yang diawali "%+"
+% akan dilipat. Baris yang diawali "%%" menjadi tidak terlihat sama sekali.
+% 
+% Euler mendukung perulangan (loop) dalam baris perintah selama masih
+% muat dalam satu baris atau multi-baris.
+% 
+>x=1; for i=1 to 5; x := (x+2/x)/2, end; // menghitung akar 2
+1.5
+1.41666666667
+1.41421568627
+1.41421356237
+1.41421356237
+% 
+% Struktur bersyarat juga dapat digunakan.
+% 
+>if E^pi>pi^E; then "Thought so!", endif;
+Thought so!
+% 
+% ==============================================================================
+% BAGIAN 3. SINTAKS DASAR
+% ==============================================================================
+% 
+% Euler mengenal fungsi-fungsi matematika standar. Fungsi trigonometri
+% bekerja dalam radian atau derajat. Untuk mengubah ke derajat, tambahkan
+% simbol derajat (tombol F7) atau gunakan fungsi rad(x). Fungsi akar
+% kuadrat disebut sqrt. Bentuk x^(1/2) juga dapat digunakan.
+% 
+% Untuk menetapkan nilai variabel gunakan "=" atau ":=". Demi kejelasan,
+% bentuk ":=" lebih dianjurkan. Spasi tidak berpengaruh, namun spasi
+% antar perintah diperlukan.
+% 
+% Beberapa perintah dalam satu baris dipisahkan dengan "," atau ";".
+% Titik koma menekan pencetakan hasil. Jika di akhir baris tidak ada
+% titik koma, koma diasumsikan.
+% 
+>g:=9.81; t:=2.5; 1/2*g*t^2
+30.65625
+% 
+% (jarak tempuh benda jatuh bebas setelah 2,5 detik)
+% 
+% Konstanta Euler e dinamai E dalam EMT.
+% 
+>E^2*(1/(3+4*log(0.6))+1/7)
+8.77908249441
+% 
+% Untuk ekspresi rumit, kurung harus dipasang dengan benar.
+% 
+>((1/7 + 1/8 + 2) / (1/3 + 1/2))^2 * pi
+23.2671801626
+% 
+% Operator numerik utama:
+% +  penjumlahan (unary atau binary)
+% -  pengurangan (unary atau binary)
+% *  /  perkalian dan pembagian
+% .  perkalian matriks
+% a^b  pangkat (a**b juga berlaku)
+% n!   faktorial
+% 
+% Beberapa fungsi penting:
+% sin, cos, tan, atan, asin, acos, rad, deg
+% log, exp, log10, sqrt, logbase
+% bin, logbin, logfac, mod, floor, ceil, round, abs, sign
+% 
+% Alias tersedia, misalnya ln untuk log.
+% 
+>ln(E^2), arctan(tan(0.5))
+2
+0.5
+% 
+>sin(30Â°)
+Variable Â not found!
+Error in degree
+Error in:
+sin(30Â°) ...
+        ^
+% 
+% Pastikan penggunaan kurung untuk menentukan urutan operasi.
+% 
+>2^3^4, (2^3)^4, 2^(3^4)
+2.41785163923e+24
+4096
+2.41785163923e+24
+% 
+% ==============================================================================
+% BAGIAN 4. BILANGAN REAL, STRING, DAN NILAI BOOLEAN
+% ==============================================================================
+% 
+% 4.1 Bilangan Real
+% 
+% Tipe data utama Euler adalah bilangan real dalam format IEEE dengan
+% ketelitian sekitar 16 digit desimal.
+% 
+>longest 1/3
+     0.3333333333333333 
+% 
+% 4.2 String
+% 
+% String didefinisikan dengan tanda kutip "...".
+% 
+>"Sebuah string dapat berisi apa saja."
+Sebuah string dapat berisi apa saja.
+% 
+% String dapat digabungkan dengan | atau +.
+% 
+>"Luas lingkaran berjari-jari " + 2 + " cm adalah " + pi*4 + " cm^2."
+Luas lingkaran berjari-jari 2 cm adalah 12.5663706144 cm^2.
+% 
+% Hasil: Luas lingkaran berjari-jari 2 cm adalah 12.5663706144 cm^2.
+% 
+% 4.3 Nilai Boolean
+% 
+% Nilai boolean dinyatakan dengan 1 = benar dan 0 = salah.
+% Operator "and" adalah "&&" dan "or" adalah "||".
+% 
+>2<E && E<3
+1
+% 
+% ==============================================================================
+% BAGIAN 5. FORMAT KELUARAN
+% ==============================================================================
+% 
+% Format keluaran bawaan menampilkan 12 digit. Untuk mengatur ulang
+% gunakan defformat.
+% 
+>defformat; pi
+3.14159265359
+% 
+% Untuk menampilkan seluruh digit yang valid gunakan longestformat
+% atau operator longest.
+% 
+>longest pi
+      3.141592653589793 
+% 
+% Format dapat diubah secara permanen.
+% 
+>format(12,5); 1/3, pi, sin(1)
+    0.33333 
+    3.14159 
+    0.84147 
+% 
+% Operator fraction menampilkan hasil dalam bentuk pecahan.
+% 
+>fraction 1+1/2+1/3+1/4
+25/12
+% 
+% ==============================================================================
+% BAGIAN 6. URAIAN MATERI TEORI ALJABAR
+% ==============================================================================
+% 
+% 6.1 Hukum Eksponen
+% 
+% Untuk bilangan real a â‰  0 dan bilangan bulat m, n berlaku:
+% 1. a^m Â· a^n = a^{m+n}
+% 2. (a^m)^n = a^{m n}
+% 3. (a b)^n = a^n b^n
+% 4. a^0 = 1 (a â‰  0)
+% 5. a^{-n} = 1/a^n
+% 6. a^m / a^n = a^{m-n}
+% 
+% 6.2 Notasi Ilmiah
+% 
+% Sebuah bilangan dinyatakan dalam notasi ilmiah jika ditulis dalam bentuk
+% a Ã— 10^n dengan 1 â‰¤ |a| < 10 dan n bilangan bulat.
+% 
+% 6.3 Operasi dengan Bentuk Aljabar
+% 
+% - Penyederhanaan: menggabungkan suku sejenis dan menerapkan hukum eksponen.
+% - Penjabaran (expand): mengalikan suku-suku.
+% - Pemfaktoran (factor): menyatakan sebagai hasil kali faktor-faktor.
+% 
+% 6.4 Persamaan dan Pertidaksamaan
+% 
+% Persamaan linear: ax + b = 0 â†’ x = -b/a
+% Persamaan kuadrat: axÂ² + bx + c = 0 â†’ x = [-b Â± âˆš(bÂ²-4ac)] / (2a)
+% 
+% Pertidaksamaan diselesaikan dengan memperhatikan perubahan arah
+% tanda jika dikalikan atau dibagi bilangan negatif.
+% 
+% 6.5 Matriks dan Vektor
+% 
+% Matriks adalah susunan bilangan berbentuk persegi panjang.
+% Operasi dasar: penjumlahan, pengurangan, perkalian skalar,
+% perkalian matriks, determinan, dan invers.
+% 
+% ==============================================================================
+% BAGIAN 7. PENYELESAIAN SOAL LATIHAN DARI FILE ALJABAR
+% ==============================================================================
+% 
+% Berikut disajikan penyelesaian minimal lima soal dari setiap tipe latihan
+% yang relevan dengan materi eksponen, notasi ilmiah, dan operasi aljabar.
+% 
+% 7.1 Menulis Ekspresi Tanpa Eksponen Negatif
+% 
+% Soal 1:
+% latex: 3^{-7}
+% 
+>$&3^(-7)
+ %image% Tugas2_Aplikasi_Komputer_EMT_Aljabar-002.png
+% // latex: \frac{1}{2187}
+% 
+% Penjelasan: a^{-n} = 1/a^n, sehingga 3^{-7} = 1/3^7 = 1/2187.
+% 
+% Soal 2:
+% latex: \dfrac{1}{(5.9)^{-4}}
+% 
+>$&1/(5.9)^(-4)
+ %image% Tugas2_Aplikasi_Komputer_EMT_Aljabar-003.png
+% // latex: 1211.7361
+% 
+% Penjelasan: 1/a^{-n} = a^n.
+% 
+% Soal 3:
+% latex: \dfrac{x^{-5}}{y^{-4}}
+% 
+>$&x^(-5)/y^(-4)
+ %image% Tugas2_Aplikasi_Komputer_EMT_Aljabar-004.png
+% // latex: \frac{y^4}{x^5}
+% 
+% Penjelasan: Pembagian dengan eksponen negatif diubah menjadi perkalian
+% dengan kebalikannya.
+% 
+% Soal 4:
+% latex: \dfrac{a^{-2}}{b^{-8}}
+% 
+>$&a^(-2)/b^(-8)
+ %image% Tugas2_Aplikasi_Komputer_EMT_Aljabar-005.png
+% // latex: \frac{b^8}{a^2}
+% 
+% Soal 5:
+% latex: \dfrac{m^{-1}n^{-12}}{t^{-6}}
+% 
+>$&(m^(-1)*n^(-12))/t^(-6)
+ %image% Tugas2_Aplikasi_Komputer_EMT_Aljabar-006.png
+% // latex: \frac{t^6}{m\,n^{12}}
+% 
+% 7.2 Menyederhanakan Eksponen
+% 
+% Soal 7:
+% latex: 23^{0}
+% 
+>$&23^0
+ %image% Tugas2_Aplikasi_Komputer_EMT_Aljabar-007.png
+% // latex: 1
+% 
+% Penjelasan: Setiap bilangan taknol dipangkatkan 0 menghasilkan 1.
+% 
+% Soal 11:
+% latex: 5^{8} \cdot 5^{-6}
+% 
+>$&5^8 * 5^(-6)
+ %image% Tugas2_Aplikasi_Komputer_EMT_Aljabar-008.png
+% // latex: 25
+% 
+% Penjelasan: 5^{8+(-6)} = 5^2 = 25.
+% 
+% Soal 15:
+% latex: y^{3} \cdot y^{-7}
+% 
+>$&y^3 * y^(-7)
+ %image% Tugas2_Aplikasi_Komputer_EMT_Aljabar-009.png
+% // latex: \frac{1}{y^4}
+% 
+% Penjelasan: y^{3-7} = y^{-4} = 1/y^4.
+% 
+% Soal 21:
+% latex: 2x^{3} \cdot 3x^{2}
+% 
+>$&2*x^3 * 3*x^2
+ %image% Tugas2_Aplikasi_Komputer_EMT_Aljabar-010.png
+% // latex: 6\,x^5
+% 
+% Penjelasan: Koefisien dikalikan, eksponen dijumlahkan.
+% 
+% Soal 25:
+% latex: (6x^{-3}y^{5})(-\sqrt{7}\,x^{2}y^{-9})
+% 
+>$&(6*x^(-3)*y^5)*(-sqrt(7)*x^2*y^(-9))
+ %image% Tugas2_Aplikasi_Komputer_EMT_Aljabar-011.png
+% // latex: -\frac{6\,\sqrt{7}}{x\,y^4}
+% 
+% Penjelasan: Sama dengan contoh pertama pada bagian pendahuluan.
+% 
+% 7.3 Operasi Pembagian dan Pangkat Bentuk Aljabar
+% 
+% Soal 32:
+% latex: \dfrac{x^{26}}{x^{13}}
+% 
+>$&x^26 / x^13
+ %image% Tugas2_Aplikasi_Komputer_EMT_Aljabar-012.png
+% // latex: x^{13}
+% 
+% Soal 35:
+% latex: \dfrac{x^{2}y^{-2}}{x^{-1}y}
+% 
+>$&(x^2 * y^(-2))/(x^(-1)*y)
+ %image% Tugas2_Aplikasi_Komputer_EMT_Aljabar-013.png
+% // latex: \frac{x^3}{y^3}
+% 
+% Penjelasan: x^{2-(-1)} y^{-2-1} = x^3 y^{-3}.
+% 
+% Soal 37:
+% latex: \dfrac{32 x^{-4} y^{3}}{4 x^{-5} y^{8}}
+% 
+>$&(32*x^(-4)*y^3)/(4*x^(-5)*y^8)
+ %image% Tugas2_Aplikasi_Komputer_EMT_Aljabar-014.png
+% // latex: \frac{8\,x}{y^5}
+% 
+% Soal 39:
+% latex: (2x^{2}y)^{4}
+% 
+>$&(2*x^2*y)^4
+ %image% Tugas2_Aplikasi_Komputer_EMT_Aljabar-015.png
+% // latex: 16\,x^8\,y^4
+% 
+% Soal 45:
+% latex: (3m^{4})^{3} (2m^{-5})^{4}
+% 
+>$&(3*m^4)^3 * (2*m^(-5))^4
+ %image% Tugas2_Aplikasi_Komputer_EMT_Aljabar-016.png
+% // latex: \frac{432}{m^8}
+% 
+% Penjelasan: 27 m^{12} Â· 16 m^{-20} = 432 m^{-8}.
+% 
+% 7.4 Konversi ke Notasi Ilmiah
+% 
+% Soal 51:
+% latex: 16500000
+% 
+>$&format(scientific); 16500000
+16500000.00000 
+% 
+% Soal 53:
+% latex: 0.000000437
+% 
+>$&0.000000437
+ %image% Tugas2_Aplikasi_Komputer_EMT_Aljabar-017.png
+% // latex: 4.370000000000001 \times 10^{-7}
+% 
+% Soal 55:
+% latex: 234600000000
+% 
+>$&234600000000
+ %image% Tugas2_Aplikasi_Komputer_EMT_Aljabar-018.png
+% // latex: 234600000000
+% 
+% Soal 57:
+% latex: 0.00104
+% 
+>$&0.00104
+ %image% Tugas2_Aplikasi_Komputer_EMT_Aljabar-019.png
+% // latex: 0.00104
+% 
+% Soal 59 (Massa neutron):
+% latex: 0.0000000000000000000000000000167
+% 
+>$&1.67e-27
+ %image% Tugas2_Aplikasi_Komputer_EMT_Aljabar-020.png
+% // latex: 1.67 \times 10^{-27}
+% 
+% 7.5 Konversi dari Notasi Ilmiah ke Desimal
+% 
+% Soal 61:
+% latex: 7.6 \times 10^{5}
+% 
+>$&7.6 * 10^5
+ %image% Tugas2_Aplikasi_Komputer_EMT_Aljabar-021.png
+% // latex: 760000.0
+% 
+% Soal 62:
+% latex: 3.4 \times 10^{-6}
+% 
+>$&3.4 * 10^(-6)
+ %image% Tugas2_Aplikasi_Komputer_EMT_Aljabar-022.png
+% // latex: 3.4 \times 10^{-6}
+% 
+% Soal 64:
+% latex: 5.87 \times 10^{8}
+% 
+>$&5.87 * 10^8
+ %image% Tugas2_Aplikasi_Komputer_EMT_Aljabar-023.png
+% // latex: 5.87 \times 10^{+8}
+% 
+% Soal 67:
+% latex: 5.41 \times 10^{-8}
+% 
+>$&5.41 * 10^(-8)
+ %image% Tugas2_Aplikasi_Komputer_EMT_Aljabar-024.png
+% // latex: 5.41 \times 10^{-8}
+% 
+% Soal 70 (Massa proton):
+% latex: 1.67 \times 10^{-24}
+% 
+>$&1.67 * 10^(-24)
+ %image% Tugas2_Aplikasi_Komputer_EMT_Aljabar-025.png
+% // latex: 1.67 \times 10^{-24}
+% 
+% 7.6 Perhitungan dengan Notasi Ilmiah
+% 
+% Soal 71:
+% latex: (4.2 \times 10^{7})(3.2 \times 10^{-2})
+% 
+>$&(4.2e7)*(3.2e-2)
+ %image% Tugas2_Aplikasi_Komputer_EMT_Aljabar-026.png
+% // latex: 1344000.0
+% 
+% Soal 72:
+% latex: (8.3 \times 10^{-15})(7.7 \times 10^{4})
+% 
+>$&(8.3e-15)*(7.7e4)
+ %image% Tugas2_Aplikasi_Komputer_EMT_Aljabar-027.png
+% // latex: 6.391 \times 10^{-10}
+% 
+% Soal 75:
+% latex: \dfrac{6.4 \times 10^{-7}}{8.0 \times 10^{6}}
+% 
+>$&(6.4e-7)/(8.0e6)
+ %image% Tugas2_Aplikasi_Komputer_EMT_Aljabar-028.png
+% // latex: 8.0 \times 10^{-14}
+% 
+% Soal 76:
+% latex: \dfrac{1.1 \times 10^{-40}}{2.0 \times 10^{-71}}
+% 
+>$&(1.1e-40)/(2.0e-71)
+ %image% Tugas2_Aplikasi_Komputer_EMT_Aljabar-029.png
+% // latex: 5.499999999999999 \times 10^{+30}
+% 
+% Soal 77:
+% latex: \dfrac{1.8 \times 10^{-3}}{7.2 \times 10^{-9}}
+% 
+>$&(1.8e-3)/(7.2e-9)
+ %image% Tugas2_Aplikasi_Komputer_EMT_Aljabar-030.png
+% // latex: 250000.0
+% 
+% 7.7 Penerapan pada Masalah Nyata
+% 
+% Soal 79 (Sampah di jalan raya AS):
+% Terdapat 51,2 miliar potongan sampah pada 76 juta mil jalan raya.
+% Rata-rata potongan sampah per mil?
+% 
+>$&5.12e10 / 7.6e7
+ %image% Tugas2_Aplikasi_Komputer_EMT_Aljabar-031.png
+% // latex: 673.6842105263158
+% 
+% Penjelasan: Sekitar 674 potongan sampah per mil jalan raya.
+% 
+% Soal 80 (Nanowire):
+% Diameter 360 nanometer. 1 nanometer = 10^{-9} m.
+% Diameter dalam meter?
+% 
+>$&360 * 1e-9
+ %image% Tugas2_Aplikasi_Komputer_EMT_Aljabar-032.png
+% // latex: 3.6 \times 10^{-7}
+% 
+% Soal 81 (Kepadatan penduduk Monako):
+% Luas 0,75 miÂ², populasi 38.000. Kepadatan?
+% 
+>$&38000 / 0.75
+ %image% Tugas2_Aplikasi_Komputer_EMT_Aljabar-033.png
+% // latex: 50666.66666666666
+% 
+% Soal 82 (Chesapeake Bay Bridge-Tunnel):
+% Panjang 17,6 mil, biaya $210 juta. Biaya rata-rata per mil?
+% 
+>$&210e6 / 17.6
+ %image% Tugas2_Aplikasi_Komputer_EMT_Aljabar-034.png
+% // latex: 1.193181818181818 \times 10^{+7}
+% 
+% Soal 83 (Jarak ke bintang Alpha Centauri C):
+% 4,22 tahun cahaya, 1 tahun cahaya = 5,88 Ã— 10^{12} mil.
+% 
+>$&4.22 * 5.88e12
+ %image% Tugas2_Aplikasi_Komputer_EMT_Aljabar-035.png
+% // latex: 2.48136 \times 10^{+13}
+% 
+% BAGIAN 8. PERHITUNGAN URUTAN OPERASI
+% 
+% Soal 87:
+% latex: 5 \cdot 3 + 8 \cdot 3^{2} + 4(6-2)
+% 
+>$&5*3 + 8*3^2 + 4*(6-2)
+ %image% Tugas2_Aplikasi_Komputer_EMT_Aljabar-036.png
+% // latex: 103
+% 
+% Penjelasan: Pangkat dikerjakan dulu, kemudian perkalian, terakhir penjumlahan.
+% 
+% Soal 88:
+% latex: 5[3 - 8 \cdot 3^{2} + 4 \cdot 6 - 2]
+% 
+>$&5*(3 - 8*3^2 + 4*6 - 2)
+ %image% Tugas2_Aplikasi_Komputer_EMT_Aljabar-037.png
+% // latex: -235
+% 
+% Soal 89:
+% latex: 16 \div 4 \cdot 4 \div 2 \cdot 256
+% 
+>$&16/4*4/2*256
+ %image% Tugas2_Aplikasi_Komputer_EMT_Aljabar-038.png
+% // latex: 2048
+% 
+% Soal 90:
+% latex: 2^{6} \cdot 2^{-3} \div 2^{10} \div 2^{-8}
+% 
+>$&2^6 * 2^(-3) / 2^10 / 2^(-8)
+ %image% Tugas2_Aplikasi_Komputer_EMT_Aljabar-039.png
+% // latex: 2
+% 
+% Penjelasan: 2^{6-3-10-(-8)} = 2^{1} = 2.
+% 
+% Soal 91:
+% latex: \dfrac{4(8-6)^{2} - 4 \cdot 3 + 2 \cdot 8}{3^{1} + 19^{0}}
+% 
+>$&(4*(8-6)^2 - 4*3 + 2*8)/(3^1 + 19^0)
+ %image% Tugas2_Aplikasi_Komputer_EMT_Aljabar-040.png
+% // latex: 5
+% 
+% BAGIAN 9. BUNGA MAJEMUK DAN RENCANA TABUNGAN
+% 
+% Rumus bunga majemuk:
+% latex: A = P \left(1 + \dfrac{r}{n}\right)^{n t}
+% 
+% Soal 93:
+% Modal $3225, suku bunga 3,1% semiannual, selama 4 tahun.
+% 
+>P=3225; r=0.031; n=2; t=4; A=P*(1+r/n)^(n*t); round(A,2)
+ 3647.28000 
+% 
+% Soal 94:
+% Modal $7550, suku bunga 2,8% semiannual, selama 5 tahun.
+% 
+>P=7550; r=0.028; n=2; t=5; A=P*(1+r/n)^(n*t); round(A,2)
+ 8676.14000 
+% 
+% Soal 95:
+% Modal $4100, suku bunga 2,3% quarterly, selama 6 tahun.
+% 
+>P=4100; r=0.023; n=4; t=6; A=P*(1+r/n)^(n*t); round(A,2)
+ 4704.84000 
+% 
+% Soal 96:
+% Modal $4875, suku bunga 1,8% quarterly, selama 9 tahun.
+% 
+>P=4875; r=0.018; n=4; t=9; A=P*(1+r/n)^(n*t); round(A,2)
+ 5730.24000 
+% 
+% ** Rencana Tabungan (Savings Plan)
+% 
+% Rumus:
+% latex: S = P \left[ \left(1 + \dfrac{r}{12}\right)^{12 t} - 1 \right] \bigg/ \dfrac{r}{12}
+% 
+% Soal 97:
+% Setoran $250 per bulan, suku bunga 5%, selama 27 tahun.
+% 
+>P=250; r=0.05; t=27; S=P*((1+r/12)^(12*t)-1)/(r/12); round(S,2)
+170797.30000 
+% 
+% Soal 98:
+% Setoran $100 per bulan, suku bunga 4%, dari usia 25 hingga 65 (40 tahun).
+% 
+>P=100; r=0.04; t=40; S=P*((1+r/12)^(12*t)-1)/(r/12); round(S,2)
+118196.13000 
+% 
+% Soal 99:
+% Target $120000 dalam 18 tahun, suku bunga 3%. Berapa setoran bulanan?
+% 
+>S=120000; r=0.03; t=18; P=S*(r/12)/((1+r/12)^(12*t)-1); round(P,2)
+  419.67000 
+% 
+% Soal 100:
+% Target $200000 pada usia 70, mulai usia 30 (40 tahun), suku bunga 4,5%.
+% 
+>S=200000; r=0.045; t=40; P=S*(r/12)/((1+r/12)^(12*t)-1); round(P,2)
+  149.13000 
+% 
+% BAGIAN 10. FUNGSI BUATAN SENDIRI DAN PENYELESAIAN PERSAMAAN
+% 
+% Contoh pembuatan fungsi untuk menghitung nilai setelah satu tahun
+% dengan pembulatan ke sen.
+% 
+>function oneyear(K) := round(K*1.03,2)
+% 
+>iterate("oneyear",5000,10)
+Real 1 x 11 matrix
+
+ 5000.00000  5150.00000  5304.50000  5463.64000     ...
+% 
+% Hasil berupa vektor nilai dari tahun ke-0 hingga tahun ke-10.
+% 
+% Fungsi untuk menyelesaikan masalah bunga dengan setoran tetap:
+% 
+>function f(K,R,P,n) := iterate("x*(1+P/100)+R",K,n;P,R)[-1]
+% 
+% Mencari suku bunga agar modal habis setelah 50 tahun dengan penarikan
+% $200 per tahun.
+% 
+>solve("f(5000,-200,x,50)",3)
+    3.15272 
+% 
+% BAGIAN 11. MATRIKS DAN VEKTOR (SIMBOLIK DAN NUMERIK)
+% 
+% Definisi matriks simbolik:
+% 
+>A &= [a,1,1;1,a,1;1,1,a]; $A
+ %image% Tugas2_Aplikasi_Komputer_EMT_Aljabar-041.png
+% // latex: \begin{pmatrix}a & 1 & 1 \\ 1 & a & 1 \\ 1 & 1 & a \\ \end{pmatrix}
+% 
+% Determinan:
+% 
+>$&det(A)
+ %image% Tugas2_Aplikasi_Komputer_EMT_Aljabar-042.png
+% // latex: a\,\left(a^2-1\right)-2\,a+2
+% 
+% Invers dengan substitusi a=0:
+% 
+>$&invert(A) with a=0
+ %image% Tugas2_Aplikasi_Komputer_EMT_Aljabar-043.png
+% // latex: \begin{pmatrix}-\frac{1}{2} & \frac{1}{2} & \frac{1}{2} \\ \frac{1  }{2} & -\frac{1}{2} & \frac{1}{2} \\ \frac{1}{2} & \frac{1}{2} & -  \frac{1}{2} \\ \end{pmatrix}
+% 
+% Eigenvalue matriks:
+% 
+>$&eigenvalues([a,1;1,a])
+ %image% Tugas2_Aplikasi_Komputer_EMT_Aljabar-044.png
+% // latex: \left[ \left[ a-1 , a+1 \right]  , \left[ 1 , 1 \right]  \right] 
+>
+>
+% 
+% Hasil: [a-1, a+1] dengan multiplisitas masing-masing 1.

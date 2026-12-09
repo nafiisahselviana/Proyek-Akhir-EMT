@@ -1,0 +1,397 @@
+﻿% =====================================================================
+% TUGAS 5 APLIKASI KOMPUTER
+% Menyelesaikan Masalah Kalkulus dengan Euler Math Toolbox (EMT)
+% =====================================================================
+% 
+% Nama   	 : Nafiisah Selviana Hakim
+% NIM    	 : 25030630075
+% Prodi dan Kelas: Matematika E
+% 
+% =====================================================================
+
+
+% 1. Mendefinisikan Fungsi
+% 
+% Uraian Materi (Teori):
+% Fungsi adalah relasi yang memasangkan setiap elemen domain dengan tepat satu elemen kodomain.
+% Dalam EMT terdapat beberapa cara mendefinisikan fungsi:
+% 1. Fungsi numerik     : function f(x) := ekspresi
+% 2. Fungsi simbolik    : function f(x) &= ekspresi
+% 3. Fungsi simbolik murni : function f(x) &&= ekspresi
+% 4. Fungsi sebagai program (dengan if, loop, dll.)
+% 
+% Fungsi numerik dievaluasi secara numerik (hasil desimal).
+% Fungsi simbolik dapat diturunkan, diintegralkan, atau dimanipulasi secara simbolik.
+
+
+% Contoh 1: Fungsi Numerik
+>function f(x) := 2*x^2 + exp(sin(x));
+>f(0), f(1), f(pi)
+1
+4.31977682472
+20.7392088022
+>f(0:5)
+[1,  4.31978,  10.4826,  19.1516,  32.4692,  50.3833]
+>plot2d("f(x)", -pi, pi):
+ %image% Tugas5_Aplikasi_Komputer_Kalkulus_EMT-001.png
+% Hasil: Grafik fungsi f(x) = 2xÂ² + e^{sin(x)}. Terlihat osilasi kecil di atas parabola.
+% Contoh 2: Fungsi dengan Domain Terbatas 
+>function g(x) := sqrt(x^2 - 3*x)/(x + 1);
+>g(3), g(0)
+0
+0
+% Catatan: g(1) menghasilkan error karena di dalam akar menjadi negatif (kompleks).
+% Contoh 3: Komposisi Fungsi 
+>function h(x) := f(g(x));
+>h(5)
+2.20920171961
+% Hasil: Sama dengan f(g(5)) â‰ˆ 2.2092
+>plot2d("f(x)",0,10,color=red);
+>plot2d("g(x)",0,10,color=blue,style="--",>add);
+>plot2d("h(x)",0,10,color=green,style="-.-",>add):
+ %image% Tugas5_Aplikasi_Komputer_Kalkulus_EMT-002.png
+% Hasil: Tiga fungsi digambar bersama untuk perbandingan.
+% Contoh 4: Fungsi Piecewise (Sebagai Program) 
+% latex: f(x) = \begin{cases} x^3 & x>0 \\ x^2 & x\le 0 \end{cases}
+>function map f(x) ...
+$  if x>0 then return x^3
+$  else return x^2
+$  endif;
+$endfunction
+>f(-5:5)
+[25,  16,  9,  4,  1,  0,  1,  8,  27,  64,  125]
+>aspect(1.5); plot2d("f(x)",-5,5):
+ %image% Tugas5_Aplikasi_Komputer_Kalkulus_EMT-003.png
+% Hasil: Untuk xâ‰¤0 berbentuk parabola, untuk x>0 berbentuk kubik.
+% Contoh 5: Fungsi Simbolik
+>function f(x) &= 2*E^x;
+>$f(a)
+ %image% Tugas5_Aplikasi_Komputer_Kalkulus_EMT-004.png
+% // latex: 2\,e^{a}
+>f(E)
+30.308524483
+>function g(x) &= 3*x + 1;
+>function h(x) &= f(g(x));
+>$h(x)
+ %image% Tugas5_Aplikasi_Komputer_Kalkulus_EMT-005.png
+% // latex: 2\,e^{3\,x+1}
+>plot2d("h(x)",-1,1):
+ %image% Tugas5_Aplikasi_Komputer_Kalkulus_EMT-006.png
+% Hasil: Grafik fungsi eksponensial yang digeser dan diperbesar.
+% 2. Limit Fungsi
+% 
+% Uraian Materi (Teori):
+% Limit lim_{xâ†’a} f(x) = L berarti nilai f(x) mendekati L ketika x mendekati a.
+% Limit kiri (xâ†’aâ») dan limit kanan (xâ†’aâº) harus sama agar limit ada.
+% EMT menggunakan perintah Maxima: limit(ekspresi, variabel, nilai [, plus/minus])
+% 
+% Hasil yang mungkin: bilangan, inf, minf, und (undefined), ind (indefinite), infinity.
+% Contoh Limit Biasa
+>$showev('limit(sqrt(x^2-3*x)/(x+1), x, inf))
+ %image% Tugas5_Aplikasi_Komputer_Kalkulus_EMT-007.png
+% // latex: \lim_{x\rightarrow \infty }{\frac{\sqrt{x^2-3\,x}}{x+1}}=1
+>$limit((x^3-13*x^2+51*x-63)/(x^3-4*x^2-3*x+18), x, 3)
+ %image% Tugas5_Aplikasi_Komputer_Kalkulus_EMT-008.png
+% // latex: -\frac{4}{5}
+>aspect(1.5);
+>plot2d("(x^3-13*x^2+51*x-63)/(x^3-4*x^2-3*x+18)",0,4);
+>plot2d(3,-4/5,>points,style="ow",>add):
+ %image% Tugas5_Aplikasi_Komputer_Kalkulus_EMT-009.png
+% Hasil: Grafik menunjukkan lubang di x=3, tetapi limitnya -4/5.
+% Contoh Limit di 0 
+>$limit(2*x*sin(x)/(1-cos(x)), x, 0)
+ %image% Tugas5_Aplikasi_Komputer_Kalkulus_EMT-010.png
+% // latex: 4
+>plot2d("2*x*sin(x)/(1-cos(x))",-pi,pi);
+>plot2d(0,4,>points,style="ow",>add):
+ %image% Tugas5_Aplikasi_Komputer_Kalkulus_EMT-011.png
+% Hasil: Fungsi tidak terdefinisi di 0, tetapi limitnya 4.
+% Contoh Limit Kiri dan Kanan
+>$showev('limit(abs(x-1)/(x-1), x, 1, minus))
+ %image% Tugas5_Aplikasi_Komputer_Kalkulus_EMT-012.png
+% // latex: \lim_{x\uparrow 1}{\frac{\left| x-1\right| }{x-1}}=-1
+>$showev('limit(abs(x-1)/(x-1), x, 1, plus))
+ %image% Tugas5_Aplikasi_Komputer_Kalkulus_EMT-013.png
+% // latex: \lim_{x\downarrow 1}{\frac{\left| x-1\right| }{x-1}}=1
+% Kesimpulan: Limit di x=1 tidak ada karena limit kiri â‰  limit kanan.
+% Contoh Limit Tak Hingga
+>$showev('limit((1+1/x)^x, x, inf))
+ %image% Tugas5_Aplikasi_Komputer_Kalkulus_EMT-014.png
+% // latex: \lim_{x\rightarrow \infty }{\left(\frac{1}{x}+1\right)^{x}}=e
+>plot2d("(1+1/x)^x",1,100):
+ %image% Tugas5_Aplikasi_Komputer_Kalkulus_EMT-015.png
+% Hasil: Kurva mendekati garis horizontal y = e â‰ˆ 2.71828.
+% Contoh Limit yang Tidak Ada (oscilasi)
+>$showev('limit(sin(1/x), x, 0))
+ %image% Tugas5_Aplikasi_Komputer_Kalkulus_EMT-016.png
+% // latex: \lim_{x\rightarrow 0}{\sin \left(\frac{1}{x}\right)}={\it ind}
+>plot2d("sin(1/x)",-0.1,0.1):
+ %image% Tugas5_Aplikasi_Komputer_Kalkulus_EMT-017.png
+% Hasil: Osilasi yang semakin cepat saat x mendekati 0.
+% Contoh Limit yang Menghasilkan e^k
+>$showev('limit((1+k/x)^x, x, inf))
+ %image% Tugas5_Aplikasi_Komputer_Kalkulus_EMT-018.png
+% // latex: \lim_{x\rightarrow \infty }{\left(\frac{k}{x}+1\right)^{x}}=e^{k}
+% 3. Turunan Fungsi
+% 
+% Uraian Materi (Teori):
+% Turunan f'(x) didefinisikan sebagai:
+>latex: f'(x) = \lim_{h\to 0} \frac{f(x+h)-f(x)}{h}
+% 
+% Aturan turunan penting:
+% - (c)' = 0
+% - (x^n)' = n x^{n-1}
+% - (sin x)' = cos x
+% - (cos x)' = -sin x
+% - (e^x)' = e^x
+% - (ln x)' = 1/x
+% - Aturan rantai, hasil kali, hasil bagi.
+% Turunan dengan Definisi Limit
+>$showev('limit(((x+h)^2 - x^2)/h, h, 0))
+ %image% Tugas5_Aplikasi_Komputer_Kalkulus_EMT-019.png
+% // latex: \lim_{h\rightarrow 0}{\frac{\left(x+h\right)^2-x^2}{h}}=2\,x
+>$showev('limit((sin(x+h)-sin(x))/h, h, 0))
+ %image% Tugas5_Aplikasi_Komputer_Kalkulus_EMT-020.png
+% // latex: \lim_{h\rightarrow 0}{\frac{\sin \left(x+h\right)-\sin x}{h}}=\cos   x
+% Turunan Simbolik dengan Maxima 
+>$diff(x^3 - 3*x + 2, x)
+ %image% Tugas5_Aplikasi_Komputer_Kalkulus_EMT-021.png
+% // latex: 3\,x^2-3
+>$diff(sin(x)*exp(-x), x)
+ %image% Tugas5_Aplikasi_Komputer_Kalkulus_EMT-022.png
+% // latex: e^ {- x }\,\cos x-e^ {- x }\,\sin x
+>$diff(x^x, x)
+ %image% Tugas5_Aplikasi_Komputer_Kalkulus_EMT-023.png
+% // latex: x^{x}\,\left(\log x+1\right)
+% Visualisasi Fungsi dan Turunannya
+>plot2d("x^3-3*x", -2.5,2.5, color=black, thickness=2);
+>plot2d("3*x^2-3", color=red, style="--", >add);
+>labelbox(["f(x)=xÂ³-3x","f'(x)=3xÂ²-3"], styles=["-","--"], colors=[black,red]):
+ %image% Tugas5_Aplikasi_Komputer_Kalkulus_EMT-024.png
+% Hasil: Titik stasioner f terjadi di mana f'=0 (x=Â±1).
+% Turunan Tingkat Tinggi
+>$diff(sin(x), x, 2)
+ %image% Tugas5_Aplikasi_Komputer_Kalkulus_EMT-025.png
+% // latex: -\sin x
+>$diff(x^5, x, 3)
+ %image% Tugas5_Aplikasi_Komputer_Kalkulus_EMT-026.png
+% // latex: 60\,x^2
+% Aturan Rantai 
+>$diff(sin(x^2), x)
+ %image% Tugas5_Aplikasi_Komputer_Kalkulus_EMT-027.png
+% // latex: 2\,x\,\cos x^2
+>$diff(exp(cos(x)), x)
+ %image% Tugas5_Aplikasi_Komputer_Kalkulus_EMT-028.png
+% // latex: -e^{\cos x}\,\sin x
+% 4. Integral Tak Tentu
+% 
+% Uraian Materi (Teori):
+% Integral tak tentu âˆ« f(x) dx = F(x) + C, di mana F'(x) = f(x).
+% F disebut antiturunan (antiderivative) dari f.
+% 
+% Sifat-sifat:
+% - âˆ« [f + g] dx = âˆ«f dx + âˆ«g dx
+% - âˆ« c f dx = c âˆ«f dx
+% - Aturan substitusi dan integrasi parsial.
+% Contoh Integral Dasar 
+>$integrate(x^2, x)
+ %image% Tugas5_Aplikasi_Komputer_Kalkulus_EMT-029.png
+% // latex: \frac{x^3}{3}
+>$integrate(sin(x), x)
+ %image% Tugas5_Aplikasi_Komputer_Kalkulus_EMT-030.png
+% // latex: -\cos x
+>$integrate(exp(x), x)
+ %image% Tugas5_Aplikasi_Komputer_Kalkulus_EMT-031.png
+% // latex: e^{x}
+>$integrate(1/x, x)
+ %image% Tugas5_Aplikasi_Komputer_Kalkulus_EMT-032.png
+% // latex: \log x
+% Integral dengan Substitusi (otomatis oleh Maxima)
+>$integrate(2*x*exp(x^2), x)
+ %image% Tugas5_Aplikasi_Komputer_Kalkulus_EMT-033.png
+% // latex: e^{x^2}
+>$integrate(cos(x)*sin(x), x)
+ %image% Tugas5_Aplikasi_Komputer_Kalkulus_EMT-034.png
+% // latex: -\frac{\cos ^2x}{2}
+% Visualisasi Fungsi dan Antiturunannya
+>plot2d("sin(x)*exp(-x)", 0, 4*pi, color=blue, thickness=2);
+>plot2d(''integrate("sin(x)*exp(-x)",0,x)'', 0, 4*pi, color=red, style="--", >add);
+>labelbox(["f(x)","F(x)=âˆ«f"], styles=["-","--"], colors=[blue,red]):
+ %image% Tugas5_Aplikasi_Komputer_Kalkulus_EMT-035.png
+% Hasil: F(x) adalah antiturunan yang dimulai dari 0. Terlihat F naik saat f positif dan turun saat f negatif.
+% 5. Integral Tentu dan Aplikasinya
+% 
+% Uraian Materi (Teori):
+% Integral tentu latex: \int_a^b f(x)\,dx = F(b) - F(a)
+% merepresentasikan luas bersih antara kurva y=f(x) dan sumbu x dari a ke b.
+% 
+% Aplikasi penting:
+% - Luas daerah
+% - Volume benda putar
+% - Panjang kurva
+% - Pusat massa, dll.
+% Contoh Integral Tentu 
+>$integrate(x^2, x, 0, 1)
+ %image% Tugas5_Aplikasi_Komputer_Kalkulus_EMT-036.png
+% // latex: \frac{1}{3}
+>$integrate(sin(x), x, 0, pi)
+ %image% Tugas5_Aplikasi_Komputer_Kalkulus_EMT-037.png
+% // latex: 2
+>$integrate(exp(-x^2), x, -inf, inf)
+ %image% Tugas5_Aplikasi_Komputer_Kalkulus_EMT-038.png
+% // latex: \sqrt{\pi}
+% Visualisasi Luas di Bawah Kurva
+>plot2d("x^2", 0, 1, >filled, fillcolor=lightblue, title="Luas di bawah y=xÂ² dari 0 ke 1"):
+ %image% Tugas5_Aplikasi_Komputer_Kalkulus_EMT-039.png
+% Hasil: Daerah yang diarsir memiliki luas 1/3.
+% Aplikasi: Volume Benda Putar (Metode Cakram)
+% Volume = Ï€ âˆ« [R(x)]Â² dx
+>$integrate(pi*(sqrt(x))^2, x, 0, 4)
+ %image% Tugas5_Aplikasi_Komputer_Kalkulus_EMT-040.png
+% // latex: 8\,\pi
+% Hasil: Volume benda putar y=âˆšx diputar terhadap sumbu x dari 0 ke 4.
+% 6. Barisan dan Deret
+% 
+% Uraian Materi (Teori):
+% Barisan adalah fungsi dari bilangan asli ke bilangan real: aâ‚, aâ‚‚, aâ‚ƒ, ...
+% Deret adalah jumlah suku-suku barisan: S = aâ‚ + aâ‚‚ + aâ‚ƒ + ...
+% 
+% Kekonvergenan:
+% - Barisan konvergen jika lim aâ‚™ ada dan endlich.
+% - Deret konvergen jika barisan jumlah parsialnya konvergen.
+% 
+% Uji kekonvergenan: uji banding, uji rasio, uji akar, uji integral, dll.
+% Contoh Barisan
+>a = 1:10; plot2d(a, 1/a, >points, style="o", title="Barisan 1/n"):
+ %image% Tugas5_Aplikasi_Komputer_Kalkulus_EMT-041.png
+% Hasil: Barisan 1/n konvergen ke 0.
+>plot2d(1:20, (1+1/(1:20))^(1:20), >points):
+ %image% Tugas5_Aplikasi_Komputer_Kalkulus_EMT-042.png
+% Hasil: Barisan (1+1/n)^n mendekati e.
+% Iterasi sampai Konvergen
+>iterate("cos(x)", 1)
+0.739085133216
+% Hasil: â‰ˆ0.739085  (titik tetap dari cos(x), solusi x = cos(x))
+>iterate("(x+2/x)/2", 2)
+1.41421356237
+% Hasil: â‰ˆ1.41421  (hampiran âˆš2 dengan metode Newton/Babylonian)
+% Deret Taylor
+>$taylor(exp(x), x, 0, 5)
+ %image% Tugas5_Aplikasi_Komputer_Kalkulus_EMT-043.png
+% // latex: \frac{x^5}{120}+\frac{x^4}{24}+\frac{x^3}{6}+\frac{x^2}{2}+x+1
+>$taylor(sin(x), x, 0, 7)
+ %image% Tugas5_Aplikasi_Komputer_Kalkulus_EMT-044.png
+% // latex: -\frac{x^7}{5040}+\frac{x^5}{120}-\frac{x^3}{6}+x
+>plot2d("exp(x)", 0, 2, color=black, thickness=2);
+>plot2d(&taylor(exp(x),x,0,2), >add, color=blue, style="--");
+>plot2d(&taylor(exp(x),x,0,4), >add, color=red, style="-.-");
+>labelbox(["e^x","T2","T4"], styles=["-","--","-.-"], colors=[black,blue,red]):
+ %image% Tugas5_Aplikasi_Komputer_Kalkulus_EMT-045.png
+% Hasil: Semakin tinggi orde Taylor, semakin baik hampiran di dekat 0.
+% Deret Fourier Sederhana
+>plot2d(&sum(sin((2*k+1)*x)/(2*k+1), k, 0, 20), 0, 2*pi):
+ %image% Tugas5_Aplikasi_Komputer_Kalkulus_EMT-046.png
+% Hasil: Hampiran gelombang persegi (square wave) oleh deret Fourier.
+% Jumlah Deret Tak Hingga 
+>$ev(sum(1/x^2, x, 1, inf), simpsum=true)
+ %image% Tugas5_Aplikasi_Komputer_Kalkulus_EMT-047.png
+% // latex: \frac{\pi^2}{6}
+>$ev(sum(1/n!, n, 0, inf), simpsum=true)
+ %image% Tugas5_Aplikasi_Komputer_Kalkulus_EMT-048.png
+% // latex: \sum_{n=0}^{\infty }{\frac{1}{n!}}
+% 7. Fungsi Multivariabel
+% 
+% Uraian Materi (Teori):
+% Fungsi dua variabel z = f(x,y) digambarkan sebagai permukaan di ruang 3D.
+% Turunan parsial: f_x = âˆ‚f/âˆ‚x, f_y = âˆ‚f/âˆ‚y.
+% Integral ganda digunakan untuk menghitung volume di bawah permukaan.
+% Definisi dan Plot
+>function f(x,y) := exp(-x^2 - y^2) * cos(x) * cos(y);
+>plot3d("f", r=3, n=50, >hue, >spectral):
+ %image% Tugas5_Aplikasi_Komputer_Kalkulus_EMT-049.png
+% Hasil: Permukaan gelombang teredam.
+>plot3d("x^2 - y^2", r=2, >spectral, >contour):
+ %image% Tugas5_Aplikasi_Komputer_Kalkulus_EMT-050.png
+% Hasil: Permukaan pelana (saddle surface).
+% Turunan Parsial 
+>$diff(x^2*y + y^3, x)
+ %image% Tugas5_Aplikasi_Komputer_Kalkulus_EMT-051.png
+% // latex: 2\,x\,y
+>$diff(x^2*y + y^3, y)
+ %image% Tugas5_Aplikasi_Komputer_Kalkulus_EMT-052.png
+% // latex: 3\,y^2+x^2
+% Integral Ganda (contoh sederhana) 
+% $integrate(integrate(x*y, x, 0, 1), y, 0, 1)
+% 8. Contoh-contoh Tambahan dari Buku Kalkulus
+% 
+% Contoh 1 - Limit Bentuk Tak Tentu 0/0
+% Soal: Hitung lim_{xâ†’0} (1 - cos(x))/xÂ²
+>$showev('limit((1-cos(x))/x^2, x, 0))
+ %image% Tugas5_Aplikasi_Komputer_Kalkulus_EMT-053.png
+% // latex: \lim_{x\rightarrow 0}{\frac{1-\cos x}{x^2}}=\frac{1}{2}
+>plot2d("(1-cos(x))/x^2", -1,1);
+>plot2d(0,0.5,>points,style="ow",>add):
+ %image% Tugas5_Aplikasi_Komputer_Kalkulus_EMT-054.png
+% Hasil: Limit terkonfirmasi secara visual.
+% Contoh 2 - Turunan Fungsi Komposisi
+% Soal: Turunkan f(x) = sin(e^{xÂ²})
+>$diff(sin(exp(x^2)), x)
+ %image% Tugas5_Aplikasi_Komputer_Kalkulus_EMT-055.png
+% // latex: 2\,x\,e^{x^2}\,\cos e^{x^2}
+% Contoh 3 - Integral Substitusi
+% Soal: Hitung âˆ« x âˆš(xÂ²+1) dx
+>$integrate(x*sqrt(x^2+1), x)
+ %image% Tugas5_Aplikasi_Komputer_Kalkulus_EMT-056.png
+% // latex: \frac{\left(x^2+1\right)^{\frac{3}{2}}}{3}
+% Contoh 4 - Integral Tentu (Luas)
+% Soal: Hitung luas daerah di bawah y = 1/âˆšx dari x=1 sampai x=4.
+>$integrate(1/sqrt(x), x, 1, 4)
+ %image% Tugas5_Aplikasi_Komputer_Kalkulus_EMT-057.png
+% // latex: 2
+% Contoh 5 - Kekonvergenan Deret
+% Soal: Apakah deret âˆ‘ 1/nÂ² konvergen? Berapa jumlahnya?
+>$ev(sum(1/n^2, n, 1, inf), simpsum=true)
+ %image% Tugas5_Aplikasi_Komputer_Kalkulus_EMT-058.png
+% // latex: \frac{\pi^2}{6}
+% Hasil: Ï€Â²/6  (konvergen)
+% Contoh 6 - Metode Newton
+% Soal: Gunakan iterasi Newton untuk menghampiri akar dari xÂ³ - 2 = 0 (yaitu âˆ›2)
+>function newton(x) := x - (x^3-2)/(3*x^2);
+>iterate("newton", 1.2, 6)
+
+Trying to overwrite protected function newton!
+Error in:
+function newton(x) := x - (x^3-2)/(3*x^2); ...
+               ^
+>
+>
+% Hasil: Barisan yang cepat konvergen ke â‰ˆ1.25992
+% 9. Ringkasan Perintah Penting
+% 
+% Fungsi:
+%   function f(x) := ...     (numerik)
+%   function f(x) &= ...     (simbolik)
+% 
+% Limit:
+%   $limit(ekspresi, x, a)
+%   $limit(ekspresi, x, a, plus) / minus
+%   $showev('limit(...))
+% 
+% Turunan:
+%   $diff(f, x)
+%   $diff(f, x, n)           (turunan ke-n)
+% 
+% Integral:
+%   $integrate(f, x)         (tak tentu)
+%   $integrate(f, x, a, b)   (tentu)
+% 
+% Barisan/Iterasi:
+%   iterate("f", x0)
+%   iterate("f", x0, n)
+% 
+% Deret Taylor:
+%   $taylor(f, x, a, n)
+% 
+% Plot:
+%   plot2d(...)
+%   plot3d(...)

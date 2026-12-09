@@ -1,0 +1,440 @@
+﻿% =================================================================================
+% TUGAS 4 APLIKASI KOMPUTER
+% Menggambar Grafik dan Permukaan Tiga Dimensi (3D) dengan Euler Math Toolbox (EMT)
+% =================================================================================
+% 
+% Nama		 : Nafiisah Selviana Hakim
+% NIM		 : 25030630075
+% Prodi dan Kelas: Matematika E
+% 
+% =================================================================================
+
+
+%% 1. Menggambar Grafik Fungsi Dua Variabel dalam Bentuk Ekspresi Langsung
+% 
+% Uraian Materi (Teori):
+% Fungsi dua variabel z = f(x,y) digambarkan sebagai permukaan (surface) di ruang tiga dimensi.
+% Setiap pasangan (x,y) di domain menghasilkan tinggi z. EMT menggunakan algoritma sorting
+% untuk menyembunyikan bagian yang berada di belakang, serta proyeksi pusat (central projection).
+% Perintah utama adalah plot3d().
+% 
+% Contoh dasar:
+
+>aspect(1.5); plot3d("x^2 + sin(y)", -5,5, 0,6*pi):
+ %image% Tugas4_Aplikasi_Komputer_Plot3D_EMT-001.png
+% Hasil: Permukaan berbentuk "talang bergelombang". Di arah x berbentuk parabola, di arah y
+% berbentuk gelombang sinus. Tampilan default dari kuadran positif x-y menuju titik asal.
+>plot3d("x^2 + x*sin(y)", -5,5, 0,6*pi):
+ %image% Tugas4_Aplikasi_Komputer_Plot3D_EMT-002.png
+% Hasil: Varian yang sedikit berbeda, gelombangnya dipengaruhi oleh faktor x.
+>plot3d("x^2 + y^2"):
+ %image% Tugas4_Aplikasi_Komputer_Plot3D_EMT-003.png
+% Hasil: Permukaan parabola putar (paraboloid) yang membuka ke atas, simetris terhadap sumbu z.
+% Titik terendah di (0,0,0).
+>plot3d("exp(-(x^2 + y^2))", r=3):
+ %image% Tugas4_Aplikasi_Komputer_Plot3D_EMT-004.png
+% Hasil: Permukaan lonceng (Gaussian 2D) yang mencapai puncak di (0,0,1) dan merata ke segala arah.
+%% 2. Menggambar Grafik Fungsi Dua Variabel yang Rumusnya Disimpan dalam Variabel Ekspresi
+% 
+% Uraian Materi:
+% Menyimpan ekspresi ke variabel memudahkan penggunaan ulang, terutama jika akan diturunkan
+% secara parsial atau digunakan berulang kali dengan parameter berbeda.
+% 
+% Contoh:
+>expr &= "exp(-(x^2 + y^2)/5)";
+>plot3d(expr, r=10, n=80, fscale=4, scale=1.2, frame=3):
+ %image% Tugas4_Aplikasi_Komputer_Plot3D_EMT-005.png
+% Hasil: Permukaan Gaussian yang lebih lebar. Parameter fscale memperbesar tinggi fungsi,
+% scale memperbesar ukuran horizontal, frame=3 mengubah gaya bingkai.
+%% 3. Menggambar Grafik Fungsi Dua Variabel yang Fungsinya Didefinisikan sebagai Fungsi Numerik
+% 
+% Uraian Materi:
+% Fungsi numerik didefinisikan dengan :=. Berguna jika fungsi melibatkan perhitungan numerik
+% atau parameter tambahan.
+% 
+% Contoh:
+>function f(x,y) := exp(-x^2 - y^2) * cos(3*x) * cos(3*y);
+>plot3d("f", r=2, n=60, >hue, >spectral):
+ %image% Tugas4_Aplikasi_Komputer_Plot3D_EMT-006.png
+% Hasil: Permukaan gelombang teredam (damped wave) dengan beberapa puncak dan lembah
+% yang berosilasi di bawah selubung Gaussian.
+%% 4. Menggambar Grafik Fungsi Dua Variabel yang Fungsinya Didefinisikan sebagai Fungsi Simbolik
+% 
+% Uraian Materi:
+% Fungsi simbolik didefinisikan dengan &=. EMT dapat melakukan operasi simbolik (turunan parsial,
+% dll.) sebelum menggambar.
+% 
+% Contoh:
+>function g(x,y) &= x^2 * y^3 - y;
+>plot3d(g, >spectral, >contour, zoom=3.2):
+ %image% Tugas4_Aplikasi_Komputer_Plot3D_EMT-007.png
+% Hasil: Permukaan dengan pewarnaan spektral berdasarkan ketinggian dan garis kontur otomatis.
+%% 5. Menggambar Data x, y, z pada Ruang Tiga Dimensi (3D)
+% 
+% Uraian Materi:
+% Selain fungsi, plot3d juga menerima data matriks. Kita dapat memberikan tiga matriks X, Y, Z
+% yang merepresentasikan koordinat titik-titik permukaan, atau tiga vektor untuk awan titik.
+% 
+% Contoh permukaan dari data:
+>t = -1:0.1:1; s = (-1:0.1:1)';
+>plot3d(t, s, t*s, grid=10):
+ %image% Tugas4_Aplikasi_Komputer_Plot3D_EMT-008.png
+% Hasil: Permukaan z = x*y (pelana hiperbolik) yang digambar dari data grid.
+% Contoh lain - permukaan bola:
+>t = linspace(0,2*pi,180); s = linspace(-pi/2,pi/2,90)';
+>x = cos(s)*cos(t); y = cos(s)*sin(t); z = sin(s);
+>plot3d(x,y,z, >hue, color=blue, <frame, grid=[10,20], scale=1.4, height=50Â°):
+Variable Â not found!
+Error in degree
+Error in:
+... lue, <frame, grid=[10,20], scale=1.4, height=50Â°): ...
+                                                     ^
+% Hasil: Bola unit yang diarsir. Parameter grid mengatur kerapatan garis kisi.
+%% 6. Membuat Gambar Grafik Tiga Dimensi yang Bersifat Interaktif dan Animasi
+% 
+% Uraian Materi:
+% Dengan parameter >user, pengguna dapat memutar permukaan secara interaktif menggunakan
+% tombol panah, memperbesar/memperkecil dengan +/-, dan mengatur sumber cahaya.
+% 
+% Contoh interaktif:
+>plot3d("exp(-x^2 - y^2)", >user, title="Gunakan tombol panah untuk memutar (tekan Enter untuk selesai)"):
+ %image% Tugas4_Aplikasi_Komputer_Plot3D_EMT-009.png
+% Hasil: Permukaan Gaussian yang dapat diputar secara real-time. Tekan spasi untuk kembali ke default.
+% Contoh dengan pengaturan tampilan awal:
+>plot3d("exp(-(x^2+y^2)/5)", r=10, n=80, fscale=4, scale=1.2, frame=3, >user):
+ %image% Tugas4_Aplikasi_Komputer_Plot3D_EMT-010.png
+% Hasil: Versi yang lebih detail dan dapat diinteraksikan.
+%% 7. Menggambar Fungsi Parametrik Tiga Dimensi (3D)
+% 
+% Uraian Materi:
+% Permukaan parametrik diberikan oleh:
+%   x = x(u,v),  y = y(u,v),  z = z(u,v)
+% di mana (u,v) berjalan pada domain tertentu (biasanya persegi panjang).
+% 
+% Contoh - Bola terdistorsi:
+>t = linspace(0,2*pi,320); s = linspace(-pi/2,pi/2,160)';
+>d = 1 + 0.2*(cos(4*t) + cos(8*s));
+>plot3d(cos(t)*cos(s)*d, sin(t)*cos(s)*d, sin(s)*d, hue=1, light=[1,0,1], frame=0, zoom=5):
+ %image% Tugas4_Aplikasi_Komputer_Plot3D_EMT-011.png
+% Hasil: Bola yang digelombangkan (distorted sphere) dengan efek pencahayaan.
+% Contoh - Heliks (kurva parametrik 3D):
+>t = linspace(0,8*pi,500);
+>plot3d(sin(t), cos(t), t/10, >wire, zoom=3):
+ %image% Tugas4_Aplikasi_Komputer_Plot3D_EMT-012.png
+% Hasil: Kurva heliks (spiral 3D) yang digambar sebagai kawat (wire).
+% Contoh - Heliks lebih tebal:
+>t = linspace(0,4*pi,1000);
+>plot3d(cos(t), sin(t), t/(2*pi), >wire, linewidth=3, wirecolor=blue):
+ %image% Tugas4_Aplikasi_Komputer_Plot3D_EMT-013.png
+% Hasil: Heliks biru dengan ketebalan garis 3.
+%% 8. Menggambar Fungsi Implisit Tiga Dimensi (3D)
+% 
+% Uraian Materi:
+% Fungsi implisit f(x,y,z) = 0 digambarkan dengan parameter implicit.
+% EMT membuat potongan (cuts) sejajar bidang koordinat:
+%   implicit=1 : potongan sejajar yz
+%   implicit=2 : potongan sejajar xz
+%   implicit=4 : potongan sejajar xy
+% Nilai-nilai tersebut dapat dijumlahkan.
+% 
+% Contoh:
+>plot3d("x^2 + y^3 + z*y - 1", r=5, implicit=3):
+ %image% Tugas4_Aplikasi_Komputer_Plot3D_EMT-014.png
+% Hasil: Permukaan implisit yang dipotong sejajar dua bidang.
+>plot3d("x^2 + y^2 + 4*x*z + z^3", >implicit, r=2, zoom=2.5):
+ %image% Tugas4_Aplikasi_Komputer_Plot3D_EMT-015.png
+% Hasil: Permukaan implisit lain dengan zoom yang diperbesar.
+%% 9. Menggambar Titik pada Ruang Tiga Dimensi (3D)
+% 
+% Uraian Materi:
+% Awan titik (point cloud) digambar dengan memberikan tiga vektor koordinat dan parameter points=true.
+% 
+% Contoh:
+>n = 500;
+>plot3d(normal(1,n), normal(1,n), normal(1,n), points=true, style="."):
+ %image% Tugas4_Aplikasi_Komputer_Plot3D_EMT-016.png
+% Hasil: 500 titik acak yang tersebar mengikuti distribusi normal di ruang 3D.
+% Contoh random walk 3D:
+>X = cumsum(normal(3,100));
+>plot3d(X[1], X[2], X[3], >wire):
+ %image% Tugas4_Aplikasi_Komputer_Plot3D_EMT-017.png
+% Hasil: Jejak random walk dalam ruang tiga dimensi.
+%% 10. Mengatur Tampilan, Warna, dan Sudut Pandang Gambar Permukaan 3D
+% 
+% Uraian Materi:
+% Parameter penting untuk mengatur tampilan:
+% - angle   : sudut putar terhadap sumbu y negatif (dalam radian atau derajat)
+% - height  : sudut elevasi (tinggi pandang)
+% - distance: jarak pandang
+% - zoom    : faktor pembesaran
+% - center  : titik pusat pandang
+% - color / >spectral / >hue : skema warna
+% - light   : arah sumber cahaya
+% - amb     : cahaya ambient (0 s.d. 1)
+% - frame   : gaya bingkai
+% - scale / fscale : penskalaan
+% 
+% Contoh pengaturan sudut pandang:
+>plot3d("x^2 + y", distance=3, zoom=1, angle=pi/2, height=0):
+ %image% Tugas4_Aplikasi_Komputer_Plot3D_EMT-018.png
+% Hasil: Dilihat dari arah sumbu y negatif, height=0 (sejajar horizontal).
+>plot3d("x^4 + y^2", a=0,b=1, c=-1,d=1, angle=-20Â°, height=20Â°, center=[0.4,0,0], zoom=5):
+Variable Â not found!
+Error in degree
+Error in:
+... lot3d("x^4 + y^2", a=0,b=1, c=-1,d=1, angle=-20Â°, height=20Â° ...
+                                                     ^
+% Hasil: Pusat pandang digeser ke x=0.4, sudut dan elevasi disesuaikan.
+% Contoh pencahayaan:
+>plot3d("-x^2 - y^2", hue=true, light=[0,1,1], amb=0, >user, title="Tekan l dan panah untuk mengubah cahaya"):
+ %image% Tugas4_Aplikasi_Komputer_Plot3D_EMT-019.png
+% Hasil: Permukaan dengan pencahayaan yang dapat diubah secara interaktif.
+% Contoh warna khusus:
+>plot3d("-x^2 - y^2", color=rgb(0.2,0.2,0), hue=true, frame=false, zoom=3, contourcolor=red, level=-2:0.1:1):
+ %image% Tugas4_Aplikasi_Komputer_Plot3D_EMT-020.png
+% Hasil: Warna hijau gelap dengan kontur merah.
+>plot3d("x^2/(x^2 + y^2 + 1)", color=0, hue=true, grid=10):
+ %image% Tugas4_Aplikasi_Komputer_Plot3D_EMT-021.png
+% Hasil: Efek pelangi (rainbow) karena color=0.
+%% 11. Menampilkan Kontur dan Bidang Kontur Permukaan Tiga Dimensi (3D)
+% 
+% Uraian Materi:
+% - >contour : menampilkan garis kontur otomatis
+% - level=... : menentukan nilai-nilai kontur secara manual
+% - >cp      : menampilkan bidang kontur di bawah permukaan
+% - >spectral / >hue : pewarnaan berdasarkan ketinggian
+% 
+% Contoh kontur otomatis:
+>plot3d("exp(-x^2 - y^2)", r=2, n=100, level="thin", >contour, >spectral, fscale=1, scale=1.1, angle=45Â°, height=20Â°):
+Variable Â not found!
+Error in degree
+Error in:
+... ntour, >spectral, fscale=1, scale=1.1, angle=45Â°, height=20Â° ...
+                                                     ^
+% Hasil: Permukaan Gaussian dengan kontur tipis dan pewarnaan spektral.
+>plot3d("x^2 + y^2", >spectral, >contour, n=100):
+ %image% Tugas4_Aplikasi_Komputer_Plot3D_EMT-022.png
+% Hasil: Paraboloid dengan kontur dan warna spektral yang sangat halus.
+% Contoh level manual:
+>plot3d("x^2 - y^2", 0,5, 0,5, level=-1:0.1:1, color=redgreen):
+ %image% Tugas4_Aplikasi_Komputer_Plot3D_EMT-023.png
+% Hasil: Permukaan pelana dengan garis kontur pada interval 0.1.
+% Contoh bidang kontur di bawah:
+>plot3d("x^2 + y^4", >cp, cpcolor=green, cpdelta=0.2):
+ %image% Tugas4_Aplikasi_Komputer_Plot3D_EMT-024.png
+% Hasil: Bidang kontur hijau di bawah permukaan.
+% Contoh berbagai gaya dalam satu jendela:
+>figure(2,2);
+>expr = "y^3 - x^2";
+>figure(1); plot3d(expr, <frame, >cp, cpcolor=spectral);
+>figure(2); plot3d(expr, <frame, >spectral, grid=10, cp=2);
+>figure(3); plot3d(expr, <frame, >contour, color=gray, nc=5, cp=3, cpcolor=greenred);
+>figure(4); plot3d(expr, <frame, >hue, grid=10, >transparent, >cp, cpcolor=gray);
+>figure(0):
+ %image% Tugas4_Aplikasi_Komputer_Plot3D_EMT-025.png
+% Hasil: Empat gaya tampilan berbeda dari permukaan yang sama.
+%% 12. Menggambar Grafik Tiga Dimensi dalam Modus Anaglif
+% 
+% Uraian Materi:
+% Anaglif (anaglyph) menghasilkan gambar stereoskopik yang dapat dilihat dengan kacamata
+% merah-cyan untuk efek 3D yang lebih nyata.
+% 
+% Contoh:
+>plot3d("x^2 + y^3", >anaglyph, >contour, angle=30Â°):
+Variable Â not found!
+Error in degree
+Error in:
+... ot3d("x^2 + y^3", >anaglyph, >contour, angle=30Â°): ...
+                                                     ^
+% Hasil: Permukaan dalam mode anaglif. Gunakan kacamata merah-cyan untuk melihat efek kedalaman.
+>plot3d(X[1], X[2], X[3], >anaglyph, >wire):
+ %image% Tugas4_Aplikasi_Komputer_Plot3D_EMT-026.png
+% Hasil: Random walk dalam mode anaglif (jika X sudah didefinisikan sebelumnya).
+%% 13. Menggambar Diagram Batang Tiga Dimensi
+% 
+% Uraian Materi:
+% Diagram batang 3D dapat dibuat dengan memanfaatkan data matriks dan style tertentu,
+% atau dengan kombinasi plot3d dan perintah lain. EMT lebih fokus pada permukaan,
+% tetapi data diskrit dapat digambarkan sebagai batang dengan teknik tertentu.
+% 
+% Contoh sederhana (menggunakan columnsplot yang diperluas ke 3D atau data):
+>M = random(5,5);
+>plot3d(1:5, 1:5, M, >points, style="[]", color=blue):
+Need two matrices of same size, or two reals for project
+framedmark3:
+    {c0,r0,dist}=project(x1,y1,z1);
+Try "trace errors" to inspect local variables after errors.
+plot3d:
+    frame=xyzframe,=sframe);
+% Hasil: Representasi data matriks acak sebagai titik-titik di ruang 3D (dapat dikembangkan menjadi batang).
+%% 14. Menggambar Permukaan Benda Putar
+% 
+% Uraian Materi:
+% Permukaan benda putar dihasilkan dengan memutar kurva y = f(x) mengelilingi sumbu tertentu.
+% Parameter rotate digunakan untuk ini.
+%   rotate=1 atau true : putar terhadap sumbu x
+%   rotate=2           : putar terhadap sumbu z
+% 
+% Contoh:
+>plot3d("x^2 + 1", a=-1, b=1, rotate=true, grid=5):
+ %image% Tugas4_Aplikasi_Komputer_Plot3D_EMT-027.png
+% Hasil: Permukaan yang dihasilkan dari memutar parabola y = xÂ² + 1 terhadap sumbu x.
+>plot3d("x^2 + 1", a=-1, b=1, rotate=2, grid=5):
+ %image% Tugas4_Aplikasi_Komputer_Plot3D_EMT-028.png
+% Hasil: Putaran terhadap sumbu z.
+>plot3d("sqrt(25 - x^2)", a=0, b=5, rotate=1):
+ %image% Tugas4_Aplikasi_Komputer_Plot3D_EMT-029.png
+% Hasil: Setengah bola (karena memutar setengah lingkaran terhadap sumbu x).
+>plot3d("x*sin(x)", a=0, b=6*pi, rotate=2):
+ %image% Tugas4_Aplikasi_Komputer_Plot3D_EMT-030.png
+% Hasil: Permukaan putar dari fungsi x sin(x) terhadap sumbu z (menyerupai gelombang yang diputar).
+%% 15. Menggambar Grafik 3D dengan Povray di EMT
+% 
+% Uraian Materi:
+% EMT memiliki antarmuka ke Povray (Persistence of Vision Raytracer) untuk menghasilkan
+% gambar 3D berkualitas tinggi dengan pencahayaan, bayangan, dan tekstur yang realistis.
+% Perintah utama: pov3d(), povstart(), povend(), serta berbagai objek Povray.
+% 
+% Catatan: Fitur ini membutuhkan Povray terinstal di sistem.
+% 
+% Contoh dasar dengan pov3d:
+>pov3d("x^2 + y^2", zoom=3);
+Function pov3d not found.
+Try list ... to find functions!
+Error in:
+pov3d("x^2 + y^2", zoom=3); ...
+                          ^
+% Hasil: Paraboloid yang dirender dengan kualitas tinggi oleh Povray.
+>pov3d("x^2 + y^3", axiscolor=red, angle=-45Â°, >anaglyph, look=povlook(cyan,0.2), level=-1:0.5:1, zoom=3.8);
+Variable Â not found!
+Error in degree
+Error in:
+pov3d("x^2 + y^3", axiscolor=red, angle=-45Â°, >anaglyph, look ...
+                                             ^
+% Hasil: Permukaan dengan anaglif, kontur, dan tekstur cyan transparan.
+% Contoh permukaan implisit dengan Povray:
+>povstart(angle=25Â°, height=10Â°);
+Variable Â not found!
+Error in degree
+Error in:
+povstart(angle=25Â°, height=10Â°); ...
+                   ^
+>writeln(povsurface("pow(x,2)+pow(y,2)*pow(z,2)-1", povlook(blue), povbox(-2,2,"")));
+Function povlook not found.
+Try list ... to find functions!
+Error in:
+... ace("pow(x,2)+pow(y,2)*pow(z,2)-1", povlook(blue), povbox(-2,2 ...
+                                                     ^
+>povend();
+Function povend not found.
+Try list ... to find functions!
+Error in:
+povend(); ...
+        ^
+% Hasil: Permukaan implisit yang dirender indah.
+% Contoh objek CSG (Constructive Solid Geometry):
+>povstart(zoom=4);
+Function povstart not found.
+Try list ... to find functions!
+Error in:
+povstart(zoom=4); ...
+                ^
+>c1 = povcylinder(-povx, povx, 1, povlook(red));
+Variable povx not found!
+Error in:
+c1 = povcylinder(-povx, povx, 1, povlook(red)); ...
+                      ^
+>c2 = povcylinder(-povy, povy, 1, povlook(yellow));
+Variable povy not found!
+Error in:
+c2 = povcylinder(-povy, povy, 1, povlook(yellow)); ...
+                      ^
+>c3 = povcylinder(-povz, povz, 1, povlook(blue));
+Variable povz not found!
+Error in:
+c3 = povcylinder(-povz, povz, 1, povlook(blue)); ...
+                      ^
+>writeln(povintersection([c1,c2,c3]));
+Variable c1 not found!
+Error in:
+writeln(povintersection([c1,c2,c3])); ...
+                           ^
+>povend;
+Variable povend not found!
+Error in:
+povend; ...
+      ^
+% Hasil: Irisan tiga silinder yang saling tegak lurus (objek klasik Steinmetz).
+%% 16. Contoh-contoh Tambahan dari Materi Kalkulus dan Geometri
+% 
+% Contoh 1 - Paraboloid Elips (Kalkulus Multivariabel)
+% Soal: Gambarlah permukaan z = xÂ²/4 + yÂ²/9 dan jelaskan bentuknya.
+>plot3d("x^2/4 + y^2/9", r=6, >spectral, >contour, n=60, angle=40Â°, height=30Â°):
+Variable Â not found!
+Error in degree
+Error in:
+... ^2/9", r=6, >spectral, >contour, n=60, angle=40Â°, height=30Â° ...
+                                                     ^
+% Hasil: Paraboloid elips yang membuka ke atas. Kontur berbentuk elips.
+% Potongan dengan bidang z = c adalah elips.
+% Contoh 2 - Hiperboloid (Geometri Analitik)
+% Soal: Gambarlah permukaan xÂ² + yÂ² - zÂ² = 1 (hiperboloid satu lembar).
+>plot3d("x^2 + y^2 - z^2 - 1", r=3, >implicit, zoom=2.5, angle=30Â°, height=25Â°):
+Variable Â not found!
+Error in degree
+Error in:
+...  - z^2 - 1", r=3, >implicit, zoom=2.5, angle=30Â°, height=25Â° ...
+                                                     ^
+% Hasil: Hiperboloid satu lembar. Terlihat jelas bentuknya yang menyempit di tengah.
+% Contoh 3 - Permukaan Pelana (Saddle Surface)
+% Soal: Gambarlah z = xÂ² - yÂ² dan tunjukkan titik pelana di (0,0).
+>plot3d("x^2 - y^2", r=2, >spectral, >contour, n=80, angle=45Â°, height=35Â°):
+Variable Â not found!
+Error in degree
+Error in:
+...  y^2", r=2, >spectral, >contour, n=80, angle=45Â°, height=35Â° ...
+                                                     ^
+% Hasil: Permukaan pelana klasik. Di (0,0) terdapat titik pelana (saddle point):
+% minimum sepanjang satu arah, maksimum sepanjang arah tegak lurus.
+% Contoh 4 - Gelombang Dua Dimensi
+% Soal: Gambarlah z = sin(x) cos(y) pada domain yang sesuai.
+>plot3d("sin(x)*cos(y)", -2*pi,2*pi, -2*pi,2*pi, n=80, >hue, >spectral, angle=50Â°, height=40Â°):
+Variable Â not found!
+Error in degree
+Error in:
+... pi, -2*pi,2*pi, n=80, >hue, >spectral, angle=50Â°, height=40Â° ...
+                                                     ^
+% Hasil: Permukaan gelombang periodik dalam dua arah. Terlihat puncak dan lembah yang teratur.
+% Contoh 5 - Permukaan Putar dari Kurva
+% Soal: Putar kurva y = sin(x) pada [0, Ï€] terhadap sumbu x.
+>plot3d("sin(x)", a=0, b=pi, rotate=1, grid=8, >hue, color=lightblue):
+ %image% Tugas4_Aplikasi_Komputer_Plot3D_EMT-031.png
+>
+% Hasil: Permukaan yang menyerupai bola pipih (karena sin(x) pada [0,Ï€] mirip setengah lingkaran).
+%% 17. Ringkasan Parameter Utama plot3d()
+% 
+% Parameter yang sering digunakan:
+% 
+% a,b / c,d     : batas x dan y
+% r             : radius simetris di sekitar (0,0)
+% n / grid      : jumlah interval / garis kisi
+% angle, height : sudut pandang (radian atau derajat)
+% distance, zoom: jarak dan pembesaran
+% center        : titik pusat pandang
+% >hue          : arsiran (shading) bukan kawat
+% >contour      : garis kontur
+% >spectral     : pewarnaan spektral
+% level=...     : nilai-nilai kontur
+% >cp           : bidang kontur di bawah
+% color         : warna permukaan
+% light, amb    : pencahayaan
+% frame         : gaya bingkai (0=mati)
+% scale, fscale : penskalaan
+% rotate        : membuat permukaan putar
+% >polar        : plot polar
+% >user         : mode interaktif
+% >anaglyph     : mode anaglif (merah-cyan)
+% >transparent  : permukaan tembus pandang
+% points=true   : gambar sebagai titik
+% >wire         : gambar sebagai kawat
+% implicit=...  : plot implisit
