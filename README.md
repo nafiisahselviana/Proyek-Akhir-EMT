@@ -15,7 +15,7 @@ Repository ini berisi kumpulan hasil pekerjaan selama perkuliahan Aplikasi Kompu
 | Folder/File | Keterangan |
 |---|---|
 | [`Notebook EMT/`](https://github.com/nafiisahselviana/Proyek-Akhir-EMT/Notebook%20EMT) | Kumpulan file notebook EMT (`.en`) |
-| [`Images/`](Images/) | Kumpulan gambar pendukung notebook EMT, dokumen LaTex, dan PDF |
+| [`Images/`](https://github.com/nafiisahselviana/Proyek-Akhir-EMT/tree/main/Images) | Kumpulan gambar pendukung notebook EMT, dokumen LaTex, dan PDF |
 | [`LaTeX/`](LaTex/) | File sumber dokumen LaTeX (`.tex`) |
 | [`PDF/`](PDF/) | Hasil akhir dokumen dalam format PDF (`.pdf`) |
 | `README.md` | Informasi dan dokumentasi repository |
