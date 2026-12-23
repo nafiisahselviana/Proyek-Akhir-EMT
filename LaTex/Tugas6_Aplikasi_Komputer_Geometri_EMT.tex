@@ -1,0 +1,359 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[indonesian]{babel}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+\lstdefinestyle{emt}{
+  basicstyle=\ttfamily\small,
+  columns=fullflexible,
+  keepspaces=true,
+  breaklines=true,
+  frame=single,
+  showstringspaces=false,
+  commentstyle=\color{gray},
+  keywordstyle=\color{blue},
+  literate={°}{{$^\circ$}}1
+}
+
+\title{\textbf{TUGAS 6 APLIKASI KOMPUTER}\\
+\large Visualisasi dan Perhitungan Geometri dengan Euler Math Toolbox (EMT)}
+\author{Nafiisah Selviana Hakim\\NIM: 25030630075\\Matematika E}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Memuat Pustaka Geometri dan Fungsi-Fungsi Dasar}
+
+\subsection*{Uraian Materi (Teori)}
+Geometri analitik menghubungkan geometri dengan aljabar melalui sistem koordinat. EMT menyediakan pustaka \texttt{geometry.e} yang berisi fungsi untuk:
+\begin{itemize}
+  \item menggambar titik, ruas garis, garis, lingkaran, dan label;
+  \item menghitung jarak, sudut, luas, titik potong, garis tegak lurus, dan garis sejajar;
+  \item menentukan lingkaran luar (\textit{circumcircle}) dan lingkaran dalam (\textit{incircle});
+  \item melakukan perhitungan numerik maupun simbolik melalui Maxima.
+\end{itemize}
+
+Langkah pertama adalah memuat pustaka geometri:
+\begin{lstlisting}[style=emt]
+>load geometry
+\end{lstlisting}
+Keluaran EMT:
+\begin{lstlisting}[style=emt]
+Numerical and symbolic geometry.
+\end{lstlisting}
+
+\section{Fungsi-Fungsi untuk Menggambar Objek Geometri}
+
+Fungsi-fungsi penting yang tersedia antara lain:
+\begin{itemize}
+  \item \texttt{setPlotRange(x1,x2,y1,y2)} atau \texttt{setPlotRange(r)};
+  \item \texttt{plotPoint(P,"label")};
+  \item \texttt{plotSegment(A,B,"label",d)};
+  \item \texttt{plotLine(g,"label",d)};
+  \item \texttt{plotCircle(c,"label")};
+  \item \texttt{plotLabel(label,P,V,d)}.
+\end{itemize}
+
+\section{Fungsi-Fungsi Geometri Analitik}
+
+Beberapa fungsi geometri analitik pada EMT adalah:
+\begin{itemize}
+  \item \texttt{lineThrough(A,B)}: garis melalui \(A\) dan \(B\), dengan representasi \([a,b,c]\) untuk \(ax+by=c\);
+  \item \texttt{perpendicular(A,g)}: garis melalui \(A\) dan tegak lurus terhadap \(g\);
+  \item \texttt{parallel(A,g)}: garis melalui \(A\) dan sejajar terhadap \(g\);
+  \item \texttt{lineIntersection(g,h)}: titik potong dua garis;
+  \item \texttt{projectToLine(A,g)}: proyeksi titik \(A\) pada garis \(g\);
+  \item \texttt{distance(A,B)}: jarak dua titik;
+  \item \texttt{areaTriangle(A,B,C)}: luas segitiga;
+  \item \texttt{computeAngle(A,B,C)}: besar sudut \(\angle ABC\);
+  \item \texttt{angleBisector(A,B,C)}: garis bagi sudut;
+  \item \texttt{circleWithCenter(A,r)}: lingkaran berpusat di \(A\) dengan jari-jari \(r\);
+  \item \texttt{circleThrough(A,B,C)}: lingkaran melalui tiga titik;
+  \item \texttt{lineCircleIntersections(g,c)}: titik potong garis dan lingkaran;
+  \item \texttt{circleCircleIntersections(c1,c2)}: titik potong dua lingkaran;
+  \item \texttt{middlePerpendicular(A,B)}: garis sumbu ruas \(AB\).
+\end{itemize}
+
+\section{Contoh 1: Luas, Lingkaran Luar, dan Lingkaran Dalam Segitiga}
+
+\subsection*{Uraian Materi}
+Luas segitiga dapat dihitung dengan rumus setengah kali alas kali tinggi atau menggunakan determinan. Lingkaran luar (\textit{circumcircle}) melalui ketiga titik sudut segitiga, sedangkan lingkaran dalam (\textit{incircle}) menyinggung ketiga sisinya. Pusat lingkaran dalam merupakan titik potong garis-garis bagi sudut (incenter).
+
+\subsection*{Menggambar Segitiga dan Menentukan Tinggi}
+\begin{lstlisting}[style=emt]
+>setPlotRange(-0.5,2.5,-0.5,2.5);
+>A=[1,0]; plotPoint(A,"A");
+>B=[0,1]; plotPoint(B,"B");
+>C=[2,2]; plotPoint(C,"C");
+>plotSegment(A,B,"c");
+>plotSegment(B,C,"a");
+>plotSegment(A,C,"b");
+% Garis BC dan garis tegak lurus dari A ke BC (tinggi)
+>h = perpendicular(A, lineThrough(B,C));
+>D = lineIntersection(h, lineThrough(B,C));
+>plotPoint(D, value=1);
+>aspect(1); plotSegment(A,D):
+\end{lstlisting}
+Hasil: Segitiga \(ABC\) dengan tinggi \(AD\).
+
+\subsection*{Menghitung Luas dan Sudut}
+\begin{lstlisting}[style=emt]
+>norm(A-D)*norm(B-C)/2
+>areaTriangle(A,B,C)
+>degprint(computeAngle(B,C,A))
+\end{lstlisting}
+Keluaran:
+\begin{lstlisting}[style=emt]
+1.5
+1.5
+36°52'11.63''
+\end{lstlisting}
+Jadi, luas segitiga adalah \(1.5\) satuan luas.
+
+\subsection*{Lingkaran Luar}
+\begin{lstlisting}[style=emt]
+>c = circleThrough(A,B,C);
+>R = getCircleRadius(c);
+>O = getCircleCenter(c);
+>plotPoint(O,"O");
+>plotCircle(c,"Lingkaran luar"):
+>O, R
+\end{lstlisting}
+Keluaran:
+\begin{lstlisting}[style=emt]
+[1.16667,  1.16667]
+1.17851130198
+\end{lstlisting}
+Pusat lingkaran luar adalah \(O=(1.16667,1.16667)\), dengan jari-jari \(R\approx1.1785\).
+
+\subsection*{Lingkaran Dalam}
+\begin{lstlisting}[style=emt]
+>l = angleBisector(A,C,B);
+>g = angleBisector(C,A,B);
+>P = lineIntersection(l,g);
+>color(5); plotLine(l); plotLine(g); color(1);
+>plotPoint(P,"P");
+>r = norm(P - projectToLine(P, lineThrough(A,B)));
+>plotCircle(circleWithCenter(P,r),"Lingkaran dalam"):
+\end{lstlisting}
+Hasil: Lingkaran dalam berpusat di \(P\) (incenter), dengan jari-jari \(r\approx0.5097\).
+
+\section{Geometri Simbolik}
+
+\subsection*{Uraian Materi}
+Dengan Maxima, perhitungan geometri dapat dilakukan secara eksak atau simbolik. Titik, garis, dan lingkaran dapat didefinisikan menggunakan operator \texttt{\&=}.
+
+\subsection*{Contoh Perhitungan Simbolik}
+\begin{lstlisting}[style=emt]
+>A &= [1,0]; B &= [0,1]; C &= [2,2];
+>c &= lineThrough(B,C);
+>$getLineEquation(c,x,y)
+>h &= perpendicular(A, lineThrough(B,C));
+>Q &= lineIntersection(c,h);
+>$distance(A,Q)
+>cc &= circleThrough(A,B,C);
+>$getCircleRadius(cc)
+>$computeAngle(A,C,B)
+\end{lstlisting}
+Hasil simbolik:
+\[
+\text{Persamaan garis }BC:\quad 2y-x=2,
+\]
+\[
+AQ=\frac{3}{\sqrt{5}},\qquad
+R=\frac{5}{3\sqrt{2}},\qquad
+\angle ACB=\arccos\left(\frac45\right).
+\]
+
+\section{Perpotongan Garis dan Lingkaran}
+
+\subsection*{Contoh Numerik}
+\begin{lstlisting}[style=emt]
+>A &:= [1,0]; c = circleWithCenter(A,4);
+>B &:= [1,2]; C &:= [2,1]; l = lineThrough(B,C);
+>setPlotRange(5); plotCircle(c); plotLine(l);
+>{P1,P2,f} = lineCircleIntersections(l,c);
+>P1, P2, f
+>plotPoint(P1); plotPoint(P2):
+\end{lstlisting}
+Keluaran:
+\begin{lstlisting}[style=emt]
+[4.64575,  -1.64575]
+[-0.645751,  3.64575]
+2
+\end{lstlisting}
+Hasil menunjukkan dua titik potong, sehingga \(f=2\).
+
+\subsection*{Versi Simbolik}
+\begin{lstlisting}[style=emt]
+>c &= circleWithCenter(A,4);
+>l &= lineThrough(B,C);
+>$lineCircleIntersections(l,c) | radcan
+\end{lstlisting}
+Titik potong eksak:
+\[
+\left(\sqrt7+2,\,1-\sqrt7\right),\qquad
+\left(2-\sqrt7,\,\sqrt7+1\right).
+\]
+
+\section{Garis Sumbu (Perpendicular Bisector)}
+
+Garis sumbu ruas \(AB\) dapat dikonstruksi dengan menggambar dua lingkaran berjari-jari sama, masing-masing berpusat di \(A\) dan \(B\), kemudian menghubungkan kedua titik potong lingkaran. Garis yang terbentuk tegak lurus \(AB\) dan melalui titik tengahnya.
+
+\subsection*{Konstruksi Geometris}
+\begin{lstlisting}[style=emt]
+>A=[2,2]; B=[-1,-2];
+>c1 = circleWithCenter(A, distance(A,B));
+>c2 = circleWithCenter(B, distance(A,B));
+>{P1,P2,f} = circleCircleIntersections(c1,c2);
+>l = lineThrough(P1,P2);
+>setPlotRange(5);
+>plotCircle(c1); plotCircle(c2);
+>plotPoint(A); plotPoint(B); plotSegment(A,B); plotLine(l):
+\end{lstlisting}
+
+\subsection*{Pembuktian Simbolik}
+\begin{lstlisting}[style=emt]
+>A &= [a1,a2]; B &= [b1,b2];
+>$solve(getLineEquation(middlePerpendicular(A,B),x,y),y)
+\end{lstlisting}
+Hasilnya adalah persamaan garis sumbu yang sama dengan hasil konstruksi lingkaran.
+
+\section{Rumus Heron}
+
+Luas segitiga dengan panjang sisi \(a,b,c\) dapat dihitung menggunakan rumus Heron:
+\[
+L=\sqrt{s(s-a)(s-b)(s-c)},\qquad
+s=\frac{a+b+c}{2}.
+\]
+Bentuk lain yang ekuivalen adalah
+\[
+L=\frac14\sqrt{(a+b+c)(b+c-a)(a+c-b)(a+b-c)}.
+\]
+
+\subsection*{Pembuktian dengan Koordinat}
+Letakkan \(C=(0,0)\), \(B=(a,0)\), dan \(A=(x,y)\). Luas segitiga adalah
+\[
+L=\frac12 ay.
+\]
+Dari panjang sisi diperoleh
+\[
+x^2+y^2=b^2,\qquad (x-a)^2+y^2=c^2.
+\]
+Dengan menyelesaikan sistem tersebut dan mensubstitusikan nilai \(y\), diperoleh rumus Heron.
+
+\subsection*{Ilustrasi}
+\begin{lstlisting}[style=emt]
+>setPlotRange(-1,10,-1,8);
+>plotPoint([0,0],"C(0,0)");
+>plotPoint([5.5,0],"B(a,0)");
+>plotPoint([7.5,6],"A(x,y)");
+>plotSegment([0,0],[5.5,0],"a",25);
+>plotSegment([5.5,0],[7.5,6],"c",15);
+>plotSegment([0,0],[7.5,6],"b",25);
+>plotSegment([7.5,6],[7.5,0],"y",25):
+\end{lstlisting}
+Hasil: Ilustrasi penempatan segitiga untuk menurunkan rumus Heron.
+
+\section{Contoh Tambahan: Segitiga dan Sifat-Sifatnya}
+
+Diberikan segitiga dengan titik \(A(0,0)\), \(B(6,0)\), dan \(C(1,4)\). Tentukan luas, persamaan sisi, serta pusat dan jari-jari lingkaran luar dan dalam.
+
+\subsection*{Luas dan Lingkaran Luar}
+\begin{lstlisting}[style=emt]
+>A=[0,0]; B=[6,0]; C=[1,4];
+>setPlotRange(-1,7,-1,5);
+>plotPoint(A,"A"); plotPoint(B,"B"); plotPoint(C,"C");
+>plotSegment(A,B); plotSegment(B,C); plotSegment(A,C);
+>areaTriangle(A,B,C)
+>c = circleThrough(A,B,C);
+>O = getCircleCenter(c); R = getCircleRadius(c);
+>plotPoint(O,"O"); plotCircle(c);
+>O, R
+\end{lstlisting}
+Keluaran:
+\begin{lstlisting}[style=emt]
+12
+[3,  1.375]
+3.30009469561
+\end{lstlisting}
+Luas segitiga adalah \(12\), pusat lingkaran luar \(O=(3,1.375)\), dan jari-jari lingkaran luar \(R\approx3.3001\).
+
+\subsection*{Lingkaran Dalam}
+\begin{lstlisting}[style=emt]
+>l1 = angleBisector(B,A,C);
+>l2 = angleBisector(A,B,C);
+>P = lineIntersection(l1,l2);
+>r = distance(P, projectToLine(P, lineThrough(A,B)));
+>plotPoint(P,"I"); plotCircle(circleWithCenter(P,r));
+\end{lstlisting}
+Hasil: Konstruksi lingkaran dalam dengan pusat \(I\).
+
+\section{Geometri Bola (Spherical Geometry): Contoh Bumi}
+
+\subsection*{Uraian Materi}
+Jarak terpendek antara dua titik pada permukaan bumi mengikuti busur lingkaran besar (\textit{great circle}). EMT menyediakan pustaka \texttt{spherical.e} untuk perhitungan geografis.
+
+\subsection*{Contoh Lokasi FMIPA UNY, Solo, dan Semarang}
+\begin{lstlisting}[style=emt]
+>load "spherical.e";
+>FMIPA = [rad(-7,-46.467), rad(110,23.05)];
+>Solo = [rad(-7,-34.333), rad(110,49.683)];
+>Semarang = [rad(-6,-59.05), rad(110,24.533)];
+>sposprint(FMIPA)
+>esdist(FMIPA, Semarang)->" km"
+>esarea(Solo, FMIPA, Semarang)->" km^2"
+\end{lstlisting}
+Keluaran:
+\begin{lstlisting}[style=emt]
+S 7°46.467' E 110°23.050'
+88.0114026318 km
+2123.64310526 km^2
+\end{lstlisting}
+
+\subsection*{Jarak Tugu Jogja ke Monas}
+Pada berkas sumber, tanda derajat pada koordinat menyebabkan error karena karakter encoding rusak. Penulisan diperbaiki dengan fungsi \texttt{rad()} agar koordinat derajat dikonversi ke radian:
+\begin{lstlisting}[style=emt]
+>Tugu = [rad(-7.7833), rad(110.3661)];
+>Monas = [rad(-6.175), rad(106.811944)];
+>esdist(Tugu, Monas)->" km"
+>degprint(esdir(Tugu, Monas))
+\end{lstlisting}
+Catatan: Perhitungan jarak dan arah bergantung pada definisi radius bumi dan konvensi koordinat yang digunakan oleh pustaka EMT.
+
+\section{Latihan yang Direkomendasikan}
+
+\begin{enumerate}
+  \item Gambar segi-\(n\) beraturan dengan pusat \(O\), \(n\) sisi, dan jari-jari \(r\). Petunjuk: sudut pusat \(=360^\circ/n\). Gunakan rotasi vektor.
+  \item Gambar parabola yang melalui tiga titik yang diketahui. Petunjuk: misalkan \(y=ax^2+bx+c\), susun sistem persamaan linear, lalu selesaikan.
+  \item Periksa apakah segi empat \(ABCD\) merupakan segi empat garis singgung (memiliki lingkaran dalam). Syaratnya: jumlah panjang sisi-sisi yang berhadapan sama.
+  \item Gambar elips jika diketahui dua fokus \(P\) dan \(Q\), serta jumlah jarak yang konstan.
+  \item Gambar hiperbola jika diketahui dua fokus dan selisih jarak yang konstan.
+\end{enumerate}
+
+\section{Ringkasan Perintah Penting}
+
+\begin{lstlisting}[style=emt]
+load geometry
+setPlotRange(...)
+plotPoint, plotSegment, plotLine, plotCircle
+lineThrough, perpendicular, parallel, lineIntersection
+distance, areaTriangle, computeAngle, angleBisector
+circleWithCenter, circleThrough, getCircleCenter, getCircleRadius
+lineCircleIntersections, circleCircleIntersections
+middlePerpendicular
+\end{lstlisting}
+
+Untuk perhitungan simbolik, gunakan operator \texttt{\&=} dan perintah Maxima yang diawali tanda \texttt{\$}. Untuk geometri bola, muat pustaka \texttt{spherical.e}; fungsi yang dapat digunakan antara lain \texttt{sposprint}, \texttt{esdist}, \texttt{esdir}, \texttt{esarea}, dan \texttt{navigate}.
+
+\end{document}

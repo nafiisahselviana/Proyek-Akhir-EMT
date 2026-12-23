@@ -1,0 +1,473 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[indonesian]{babel}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+    citecolor=blue
+}
+
+\lstdefinestyle{emt}{
+    basicstyle=\ttfamily\small,
+    columns=fullflexible,
+    keepspaces=true,
+    breaklines=true,
+    frame=single,
+    showstringspaces=false,
+    commentstyle=\color{gray},
+    keywordstyle=\color{blue},
+    literate=
+      {°}{{$^\circ$}}1
+      {²}{{$^2$}}1
+      {π}{{$\pi$}}1
+}
+
+\title{\textbf{TUGAS 4 APLIKASI KOMPUTER}\\
+\large Menggambar Grafik dan Permukaan Tiga Dimensi (3D) dengan Euler Math Toolbox (EMT)}
+\author{
+    Nafiisah Selviana Hakim\\
+    NIM: 25030630075\\
+    Matematika E
+}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Menggambar Grafik Fungsi Dua Variabel dalam Bentuk Ekspresi Langsung}
+
+\subsection*{Uraian Materi (Teori)}
+Fungsi dua variabel \(z=f(x,y)\) digambarkan sebagai permukaan (surface) di ruang tiga dimensi. Setiap pasangan \((x,y)\) di domain menghasilkan tinggi \(z\). EMT menggunakan algoritma sorting untuk menyembunyikan bagian yang berada di belakang, serta proyeksi pusat (central projection). Perintah utama adalah \texttt{plot3d()}.
+
+\subsection*{Contoh Dasar}
+\begin{lstlisting}[style=emt]
+>aspect(1.5); plot3d("x^2 + sin(y)", -5,5, 0,6*pi):
+\end{lstlisting}
+Hasil: Permukaan berbentuk ``talang bergelombang''. Di arah \(x\) berbentuk parabola, di arah \(y\) berbentuk gelombang sinus. Tampilan default dari kuadran positif \(x-y\) menuju titik asal.
+
+\begin{lstlisting}[style=emt]
+>plot3d("x^2 + x*sin(y)", -5,5, 0,6*pi):
+\end{lstlisting}
+Hasil: Varian yang sedikit berbeda, gelombangnya dipengaruhi oleh faktor \(x\).
+
+\begin{lstlisting}[style=emt]
+>plot3d("x^2 + y^2"):
+\end{lstlisting}
+Hasil: Permukaan parabola putar (paraboloid) yang membuka ke atas, simetris terhadap sumbu \(z\). Titik terendah di \((0,0,0)\).
+
+\begin{lstlisting}[style=emt]
+>plot3d("exp(-(x^2 + y^2))", r=3):
+\end{lstlisting}
+Hasil: Permukaan lonceng (Gaussian 2D) yang mencapai puncak di \((0,0,1)\) dan merata ke segala arah.
+
+\section{Menggambar Grafik Fungsi Dua Variabel yang Rumusnya Disimpan dalam Variabel Ekspresi}
+
+\subsection*{Uraian Materi}
+Menyimpan ekspresi ke variabel memudahkan penggunaan ulang, terutama jika akan diturunkan secara parsial atau digunakan berulang kali dengan parameter berbeda.
+
+\subsection*{Contoh}
+\begin{lstlisting}[style=emt]
+>expr &= "exp(-(x^2 + y^2)/5)";
+>plot3d(expr, r=10, n=80, fscale=4, scale=1.2, frame=3):
+\end{lstlisting}
+Hasil: Permukaan Gaussian yang lebih lebar. Parameter \texttt{fscale} memperbesar tinggi fungsi, \texttt{scale} memperbesar ukuran horizontal, \texttt{frame=3} mengubah gaya bingkai.
+
+\section{Menggambar Grafik Fungsi Dua Variabel yang Fungsinya Didefinisikan sebagai Fungsi Numerik}
+
+\subsection*{Uraian Materi}
+Fungsi numerik didefinisikan dengan \texttt{:=}. Berguna jika fungsi melibatkan perhitungan numerik atau parameter tambahan.
+
+\subsection*{Contoh}
+\begin{lstlisting}[style=emt]
+>function f(x,y) := exp(-x^2 - y^2) * cos(3*x) * cos(3*y);
+>plot3d("f", r=2, n=60, >hue, >spectral):
+\end{lstlisting}
+Hasil: Permukaan gelombang teredam (damped wave) dengan beberapa puncak dan lembah yang berosilasi di bawah selubung Gaussian.
+
+\section{Menggambar Grafik Fungsi Dua Variabel yang Fungsinya Didefinisikan sebagai Fungsi Simbolik}
+
+\subsection*{Uraian Materi}
+Fungsi simbolik didefinisikan dengan \texttt{\&=}. EMT dapat melakukan operasi simbolik (turunan parsial, dan lain-lain) sebelum menggambar.
+
+\subsection*{Contoh}
+\begin{lstlisting}[style=emt]
+>function g(x,y) &= x^2 * y^3 - y;
+>plot3d(g, >spectral, >contour, zoom=3.2):
+\end{lstlisting}
+Hasil: Permukaan dengan pewarnaan spektral berdasarkan ketinggian dan garis kontur otomatis.
+
+\section{Menggambar Data \(x,y,z\) pada Ruang Tiga Dimensi (3D)}
+
+\subsection*{Uraian Materi}
+Selain fungsi, \texttt{plot3d} juga menerima data matriks. Kita dapat memberikan tiga matriks \(X,Y,Z\) yang merepresentasikan koordinat titik-titik permukaan, atau tiga vektor untuk awan titik.
+
+\subsection*{Contoh Permukaan dari Data}
+\begin{lstlisting}[style=emt]
+>t = -1:0.1:1; s = (-1:0.1:1)';
+>plot3d(t, s, t*s, grid=10):
+\end{lstlisting}
+Hasil: Permukaan \(z=xy\) (pelana hiperbolik) yang digambar dari data grid.
+
+\subsection*{Contoh Lain: Permukaan Bola}
+\begin{lstlisting}[style=emt]
+>t = linspace(0,2*pi,180); s = linspace(-pi/2,pi/2,90)';
+>x = cos(s)*cos(t); y = cos(s)*sin(t); z = sin(s);
+>plot3d(x,y,z, >hue, color=blue, <frame, grid=[10,20], scale=1.4, height=50°):
+\end{lstlisting}
+Hasil: Bola unit yang diarsir. Parameter \texttt{grid} mengatur kerapatan garis kisi. Notasi sudut derajat pada perintah telah diperbaiki dari karakter yang rusak pada berkas sumber.
+
+\section{Membuat Gambar Grafik Tiga Dimensi yang Bersifat Interaktif dan Animasi}
+
+\subsection*{Uraian Materi}
+Dengan parameter \texttt{>user}, pengguna dapat memutar permukaan secara interaktif menggunakan tombol panah, memperbesar atau memperkecil dengan tombol \(+\) dan \(-\), serta mengatur sumber cahaya.
+
+\subsection*{Contoh Interaktif}
+\begin{lstlisting}[style=emt]
+>plot3d("exp(-x^2 - y^2)", >user, title="Gunakan tombol panah untuk memutar (tekan Enter untuk selesai)"):
+\end{lstlisting}
+Hasil: Permukaan Gaussian yang dapat diputar secara real-time. Tekan spasi untuk kembali ke default.
+
+\subsection*{Contoh dengan Pengaturan Tampilan Awal}
+\begin{lstlisting}[style=emt]
+>plot3d("exp(-(x^2+y^2)/5)", r=10, n=80, fscale=4, scale=1.2, frame=3, >user):
+\end{lstlisting}
+Hasil: Versi yang lebih detail dan dapat diinteraksikan.
+
+\section{Menggambar Fungsi Parametrik Tiga Dimensi (3D)}
+
+\subsection*{Uraian Materi}
+Permukaan parametrik diberikan oleh
+\[
+x=x(u,v),\qquad y=y(u,v),\qquad z=z(u,v),
+\]
+di mana \((u,v)\) berjalan pada domain tertentu (biasanya persegi panjang).
+
+\subsection*{Contoh: Bola Terdistorsi}
+\begin{lstlisting}[style=emt]
+>t = linspace(0,2*pi,320); s = linspace(-pi/2,pi/2,160)';
+>d = 1 + 0.2*(cos(4*t) + cos(8*s));
+>plot3d(cos(t)*cos(s)*d, sin(t)*cos(s)*d, sin(s)*d, hue=1, light=[1,0,1], frame=0, zoom=5):
+\end{lstlisting}
+Hasil: Bola yang digelombangkan (distorted sphere) dengan efek pencahayaan.
+
+\subsection*{Contoh: Heliks (Kurva Parametrik 3D)}
+\begin{lstlisting}[style=emt]
+>t = linspace(0,8*pi,500);
+>plot3d(sin(t), cos(t), t/10, >wire, zoom=3):
+\end{lstlisting}
+Hasil: Kurva heliks (spiral 3D) yang digambar sebagai kawat (wire).
+
+\subsection*{Contoh: Heliks Lebih Tebal}
+\begin{lstlisting}[style=emt]
+>t = linspace(0,4*pi,1000);
+>plot3d(cos(t), sin(t), t/(2*pi), >wire, linewidth=3, wirecolor=blue):
+\end{lstlisting}
+Hasil: Heliks biru dengan ketebalan garis 3.
+
+\section{Menggambar Fungsi Implisit Tiga Dimensi (3D)}
+
+\subsection*{Uraian Materi}
+Fungsi implisit \(f(x,y,z)=0\) digambarkan dengan parameter \texttt{implicit}. EMT membuat potongan (cuts) sejajar bidang koordinat:
+\begin{itemize}
+    \item \texttt{implicit=1}: potongan sejajar \(yz\);
+    \item \texttt{implicit=2}: potongan sejajar \(xz\);
+    \item \texttt{implicit=4}: potongan sejajar \(xy\).
+\end{itemize}
+Nilai-nilai tersebut dapat dijumlahkan.
+
+\subsection*{Contoh}
+\begin{lstlisting}[style=emt]
+>plot3d("x^2 + y^3 + z*y - 1", r=5, implicit=3):
+\end{lstlisting}
+Hasil: Permukaan implisit yang dipotong sejajar dua bidang.
+
+\begin{lstlisting}[style=emt]
+>plot3d("x^2 + y^2 + 4*x*z + z^3", >implicit, r=2, zoom=2.5):
+\end{lstlisting}
+Hasil: Permukaan implisit lain dengan zoom yang diperbesar.
+
+\section{Menggambar Titik pada Ruang Tiga Dimensi (3D)}
+
+\subsection*{Uraian Materi}
+Awan titik (point cloud) digambar dengan memberikan tiga vektor koordinat dan parameter \texttt{points=true}.
+
+\subsection*{Contoh}
+\begin{lstlisting}[style=emt]
+>n = 500;
+>plot3d(normal(1,n), normal(1,n), normal(1,n), points=true, style="."):
+\end{lstlisting}
+Hasil: 500 titik acak yang tersebar mengikuti distribusi normal di ruang 3D.
+
+\subsection*{Contoh Random Walk 3D}
+\begin{lstlisting}[style=emt]
+>X = cumsum(normal(3,100));
+>plot3d(X[1], X[2], X[3], >wire):
+\end{lstlisting}
+Hasil: Jejak random walk dalam ruang tiga dimensi.
+
+\section{Mengatur Tampilan, Warna, dan Sudut Pandang Gambar Permukaan 3D}
+
+\subsection*{Uraian Materi}
+Parameter penting untuk mengatur tampilan:
+\begin{itemize}
+    \item \texttt{angle}: sudut putar terhadap sumbu \(y\) negatif (dalam radian atau derajat);
+    \item \texttt{height}: sudut elevasi (tinggi pandang);
+    \item \texttt{distance}: jarak pandang;
+    \item \texttt{zoom}: faktor pembesaran;
+    \item \texttt{center}: titik pusat pandang;
+    \item \texttt{color}, \texttt{>spectral}, \texttt{>hue}: skema warna;
+    \item \texttt{light}: arah sumber cahaya;
+    \item \texttt{amb}: cahaya ambient (0 sampai 1);
+    \item \texttt{frame}: gaya bingkai;
+    \item \texttt{scale} dan \texttt{fscale}: penskalaan.
+\end{itemize}
+
+\subsection*{Contoh Pengaturan Sudut Pandang}
+\begin{lstlisting}[style=emt]
+>plot3d("x^2 + y", distance=3, zoom=1, angle=pi/2, height=0):
+\end{lstlisting}
+Hasil: Dilihat dari arah sumbu \(y\) negatif, \texttt{height=0} (sejajar horizontal).
+
+\begin{lstlisting}[style=emt]
+>plot3d("x^4 + y^2", a=0,b=1, c=-1,d=1, angle=-20°, height=20°, center=[0.4,0,0], zoom=5):
+\end{lstlisting}
+Hasil: Pusat pandang digeser ke \(x=0.4\), sudut dan elevasi disesuaikan.
+
+\subsection*{Contoh Pencahayaan}
+\begin{lstlisting}[style=emt]
+>plot3d("-x^2 - y^2", hue=true, light=[0,1,1], amb=0, >user, title="Tekan l dan panah untuk mengubah cahaya"):
+\end{lstlisting}
+Hasil: Permukaan dengan pencahayaan yang dapat diubah secara interaktif.
+
+\subsection*{Contoh Warna Khusus}
+\begin{lstlisting}[style=emt]
+>plot3d("-x^2 - y^2", color=rgb(0.2,0.2,0), hue=true, frame=false, zoom=3, contourcolor=red, level=-2:0.1:1):
+\end{lstlisting}
+Hasil: Warna hijau gelap dengan kontur merah.
+
+\begin{lstlisting}[style=emt]
+>plot3d("x^2/(x^2 + y^2 + 1)", color=0, hue=true, grid=10):
+\end{lstlisting}
+Hasil: Efek pelangi (rainbow) karena \texttt{color=0}.
+
+\section{Menampilkan Kontur dan Bidang Kontur Permukaan Tiga Dimensi (3D)}
+
+\subsection*{Uraian Materi}
+\begin{itemize}
+    \item \texttt{>contour}: menampilkan garis kontur otomatis;
+    \item \texttt{level=...}: menentukan nilai-nilai kontur secara manual;
+    \item \texttt{>cp}: menampilkan bidang kontur di bawah permukaan;
+    \item \texttt{>spectral} dan \texttt{>hue}: pewarnaan berdasarkan ketinggian.
+\end{itemize}
+
+\subsection*{Contoh Kontur Otomatis}
+\begin{lstlisting}[style=emt]
+>plot3d("exp(-x^2 - y^2)", r=2, n=100, level="thin", >contour, >spectral, fscale=1, scale=1.1, angle=45°, height=20°):
+\end{lstlisting}
+Hasil: Permukaan Gaussian dengan kontur tipis dan pewarnaan spektral.
+
+\begin{lstlisting}[style=emt]
+>plot3d("x^2 + y^2", >spectral, >contour, n=100):
+\end{lstlisting}
+Hasil: Paraboloid dengan kontur dan warna spektral yang sangat halus.
+
+\subsection*{Contoh Level Manual}
+\begin{lstlisting}[style=emt]
+>plot3d("x^2 - y^2", 0,5, 0,5, level=-1:0.1:1, color=redgreen):
+\end{lstlisting}
+Hasil: Permukaan pelana dengan garis kontur pada interval 0.1.
+
+\subsection*{Contoh Bidang Kontur di Bawah}
+\begin{lstlisting}[style=emt]
+>plot3d("x^2 + y^4", >cp, cpcolor=green, cpdelta=0.2):
+\end{lstlisting}
+Hasil: Bidang kontur hijau di bawah permukaan.
+
+\subsection*{Contoh Berbagai Gaya dalam Satu Jendela}
+\begin{lstlisting}[style=emt]
+>figure(2,2);
+>expr = "y^3 - x^2";
+>figure(1); plot3d(expr, <frame, >cp, cpcolor=spectral);
+>figure(2); plot3d(expr, <frame, >spectral, grid=10, cp=2);
+>figure(3); plot3d(expr, <frame, >contour, color=gray, nc=5, cp=3, cpcolor=greenred);
+>figure(4); plot3d(expr, <frame, >hue, grid=10, >transparent, >cp, cpcolor=gray);
+>figure(0):
+\end{lstlisting}
+Hasil: Empat gaya tampilan berbeda dari permukaan yang sama.
+
+\section{Menggambar Grafik Tiga Dimensi dalam Modus Anaglif}
+
+\subsection*{Uraian Materi}
+Anaglif (anaglyph) menghasilkan gambar stereoskopik yang dapat dilihat dengan kacamata merah-cyan untuk efek 3D yang lebih nyata.
+
+\subsection*{Contoh}
+\begin{lstlisting}[style=emt]
+>plot3d("x^2 + y^3", >anaglyph, >contour, angle=30°):
+\end{lstlisting}
+Hasil: Permukaan dalam mode anaglif. Gunakan kacamata merah-cyan untuk melihat efek kedalaman.
+
+\begin{lstlisting}[style=emt]
+>plot3d(X[1], X[2], X[3], >anaglyph, >wire):
+\end{lstlisting}
+Hasil: Random walk dalam mode anaglif (jika \(X\) sudah didefinisikan sebelumnya).
+
+\section{Menggambar Diagram Batang Tiga Dimensi}
+
+\subsection*{Uraian Materi}
+Diagram batang 3D dapat dibuat dengan memanfaatkan data matriks dan style tertentu, atau dengan kombinasi \texttt{plot3d} dan perintah lain. EMT lebih fokus pada permukaan, tetapi data diskrit dapat digambarkan sebagai batang dengan teknik tertentu.
+
+\subsection*{Contoh Sederhana}
+\begin{lstlisting}[style=emt]
+>M = random(5,5);
+>plot3d(1:5, 1:5, M, >points, style="[]", color=blue):
+\end{lstlisting}
+Hasil yang dimaksud: Representasi data matriks acak sebagai titik-titik di ruang 3D (dapat dikembangkan menjadi batang).
+
+\textit{Catatan:} Pada berkas sumber, contoh ini disertai pesan kesalahan bahwa ukuran matriks/masukan koordinat tidak sesuai. Karena itu, contoh dipertahankan sebagai materi sumber dan perlu disesuaikan dengan bentuk data yang diterima oleh versi EMT yang digunakan.
+
+\section{Menggambar Permukaan Benda Putar}
+
+\subsection*{Uraian Materi}
+Permukaan benda putar dihasilkan dengan memutar kurva \(y=f(x)\) mengelilingi sumbu tertentu. Parameter \texttt{rotate} digunakan untuk ini.
+\begin{itemize}
+    \item \texttt{rotate=1} atau \texttt{true}: putar terhadap sumbu \(x\);
+    \item \texttt{rotate=2}: putar terhadap sumbu \(z\).
+\end{itemize}
+
+\subsection*{Contoh}
+\begin{lstlisting}[style=emt]
+>plot3d("x^2 + 1", a=-1, b=1, rotate=true, grid=5):
+\end{lstlisting}
+Hasil: Permukaan yang dihasilkan dari memutar parabola \(y=x^2+1\) terhadap sumbu \(x\).
+
+\begin{lstlisting}[style=emt]
+>plot3d("x^2 + 1", a=-1, b=1, rotate=2, grid=5):
+\end{lstlisting}
+Hasil: Putaran terhadap sumbu \(z\).
+
+\begin{lstlisting}[style=emt]
+>plot3d("sqrt(25 - x^2)", a=0, b=5, rotate=1):
+\end{lstlisting}
+Hasil: Setengah bola (karena memutar setengah lingkaran terhadap sumbu \(x\)).
+
+\begin{lstlisting}[style=emt]
+>plot3d("x*sin(x)", a=0, b=6*pi, rotate=2):
+\end{lstlisting}
+Hasil: Permukaan putar dari fungsi \(x\sin(x)\) terhadap sumbu \(z\) (menyerupai gelombang yang diputar).
+
+\section{Menggambar Grafik 3D dengan Povray di EMT}
+
+\subsection*{Uraian Materi}
+EMT memiliki antarmuka ke Povray (Persistence of Vision Raytracer) untuk menghasilkan gambar 3D berkualitas tinggi dengan pencahayaan, bayangan, dan tekstur yang realistis. Perintah utama: \texttt{pov3d()}, \texttt{povstart()}, \texttt{povend()}, serta berbagai objek Povray.
+
+\textit{Catatan:} Fitur ini membutuhkan Povray terinstal di sistem. Pesan pada berkas sumber menunjukkan bahwa sejumlah fungsi Povray tidak ditemukan pada lingkungan EMT yang digunakan. Contoh berikut dipertahankan sebagai referensi, tetapi ketersediaannya perlu diperiksa pada instalasi EMT masing-masing.
+
+\subsection*{Contoh Dasar dengan pov3d}
+\begin{lstlisting}[style=emt]
+>pov3d("x^2 + y^2", zoom=3);
+\end{lstlisting}
+Hasil yang diharapkan pada instalasi yang mendukung: Paraboloid yang dirender dengan kualitas tinggi oleh Povray.
+
+\begin{lstlisting}[style=emt]
+>pov3d("x^2 + y^3", axiscolor=red, angle=-45°, >anaglyph, look=povlook(cyan,0.2), level=-1:0.5:1, zoom=3.8);
+\end{lstlisting}
+Hasil yang diharapkan: Permukaan dengan anaglif, kontur, dan tekstur cyan transparan.
+
+\subsection*{Contoh Permukaan Implisit dengan Povray}
+\begin{lstlisting}[style=emt]
+>povstart(angle=25°, height=10°);
+>writeln(povsurface("pow(x,2)+pow(y,2)*pow(z,2)-1", povlook(blue), povbox(-2,2,"")));
+>povend();
+\end{lstlisting}
+Hasil yang diharapkan: Permukaan implisit yang dirender.
+
+\subsection*{Contoh Objek CSG (Constructive Solid Geometry)}
+\begin{lstlisting}[style=emt]
+>povstart(zoom=4);
+>c1 = povcylinder(-povx, povx, 1, povlook(red));
+>c2 = povcylinder(-povy, povy, 1, povlook(yellow));
+>c3 = povcylinder(-povz, povz, 1, povlook(blue));
+>writeln(povintersection([c1,c2,c3]));
+>povend;
+\end{lstlisting}
+Hasil yang diharapkan: Irisan tiga silinder yang saling tegak lurus (objek klasik Steinmetz).
+
+\section{Contoh-Contoh Tambahan dari Materi Kalkulus dan Geometri}
+
+\subsection*{Contoh 1: Paraboloid Elips (Kalkulus Multivariabel)}
+Soal: Gambarlah permukaan \(z=x^2/4+y^2/9\) dan jelaskan bentuknya.
+\begin{lstlisting}[style=emt]
+>plot3d("x^2/4 + y^2/9", r=6, >spectral, >contour, n=60, angle=40°, height=30°):
+\end{lstlisting}
+Hasil: Paraboloid elips yang membuka ke atas. Kontur berbentuk elips. Potongan dengan bidang \(z=c\) adalah elips.
+
+\subsection*{Contoh 2: Hiperboloid (Geometri Analitik)}
+Soal: Gambarlah permukaan \(x^2+y^2-z^2=1\) (hiperboloid satu lembar).
+\begin{lstlisting}[style=emt]
+>plot3d("x^2 + y^2 - z^2 - 1", r=3, >implicit, zoom=2.5, angle=30°, height=25°):
+\end{lstlisting}
+Hasil: Hiperboloid satu lembar. Terlihat jelas bentuknya yang menyempit di tengah.
+
+\subsection*{Contoh 3: Permukaan Pelana (Saddle Surface)}
+Soal: Gambarlah \(z=x^2-y^2\) dan tunjukkan titik pelana di \((0,0)\).
+\begin{lstlisting}[style=emt]
+>plot3d("x^2 - y^2", r=2, >spectral, >contour, n=80, angle=45°, height=35°):
+\end{lstlisting}
+Hasil: Permukaan pelana klasik. Di \((0,0)\) terdapat titik pelana (saddle point): minimum sepanjang satu arah, maksimum sepanjang arah tegak lurus.
+
+\subsection*{Contoh 4: Gelombang Dua Dimensi}
+Soal: Gambarlah \(z=\sin(x)\cos(y)\) pada domain yang sesuai.
+\begin{lstlisting}[style=emt]
+>plot3d("sin(x)*cos(y)", -2*pi,2*pi, -2*pi,2*pi, n=80, >hue, >spectral, angle=50°, height=40°):
+\end{lstlisting}
+Hasil: Permukaan gelombang periodik dalam dua arah. Terlihat puncak dan lembah yang teratur.
+
+\subsection*{Contoh 5: Permukaan Putar dari Kurva}
+Soal: Putar kurva \(y=\sin(x)\) pada \([0,\pi]\) terhadap sumbu \(x\).
+\begin{lstlisting}[style=emt]
+>plot3d("sin(x)", a=0, b=pi, rotate=1, grid=8, >hue, color=lightblue):
+\end{lstlisting}
+Hasil: Permukaan yang menyerupai bola pipih (karena \(\sin(x)\) pada \([0,\pi]\) mirip setengah lingkaran).
+
+\section{Ringkasan Parameter Utama \texttt{plot3d()}}
+
+Parameter yang sering digunakan:
+\begin{itemize}
+    \item \texttt{a,b / c,d}: batas \(x\) dan \(y\);
+    \item \texttt{r}: radius simetris di sekitar \((0,0)\);
+    \item \texttt{n / grid}: jumlah interval atau garis kisi;
+    \item \texttt{angle, height}: sudut pandang (radian atau derajat);
+    \item \texttt{distance, zoom}: jarak dan pembesaran;
+    \item \texttt{center}: titik pusat pandang;
+    \item \texttt{>hue}: arsiran (shading), bukan kawat;
+    \item \texttt{>contour}: garis kontur;
+    \item \texttt{>spectral}: pewarnaan spektral;
+    \item \texttt{level=...}: nilai-nilai kontur;
+    \item \texttt{>cp}: bidang kontur di bawah;
+    \item \texttt{color}: warna permukaan;
+    \item \texttt{light, amb}: pencahayaan;
+    \item \texttt{frame}: gaya bingkai (\texttt{0} = mati);
+    \item \texttt{scale, fscale}: penskalaan;
+    \item \texttt{rotate}: membuat permukaan putar;
+    \item \texttt{>polar}: plot polar;
+    \item \texttt{>user}: mode interaktif;
+    \item \texttt{>anaglyph}: mode anaglif (merah-cyan);
+    \item \texttt{>transparent}: permukaan tembus pandang;
+    \item \texttt{points=true}: gambar sebagai titik;
+    \item \texttt{>wire}: gambar sebagai kawat;
+    \item \texttt{implicit=...}: plot implisit.
+\end{itemize}
+
+\end{document}

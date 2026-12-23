@@ -1,0 +1,578 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[indonesian]{babel}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+\lstdefinestyle{emt}{
+  basicstyle=\ttfamily\small,
+  columns=fullflexible,
+  keepspaces=true,
+  breaklines=true,
+  frame=single,
+  showstringspaces=false,
+  commentstyle=\color{gray},
+  keywordstyle=\color{blue}
+}
+
+\title{\textbf{TUGAS 5 APLIKASI KOMPUTER}\\
+\large Menyelesaikan Masalah Kalkulus dengan Euler Math Toolbox (EMT)}
+\author{Nafiisah Selviana Hakim\\NIM: 25030630075\\Matematika E}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Mendefinisikan Fungsi}
+
+\subsection*{Uraian Materi (Teori)}
+Fungsi adalah relasi yang memasangkan setiap elemen domain dengan tepat satu elemen kodomain. Dalam EMT terdapat beberapa cara mendefinisikan fungsi:
+\begin{enumerate}
+  \item Fungsi numerik: \texttt{function f(x) := ekspresi}.
+  \item Fungsi simbolik: \texttt{function f(x) \&= ekspresi}.
+  \item Fungsi simbolik murni: \texttt{function f(x) \&\&= ekspresi}.
+  \item Fungsi sebagai program (dengan \texttt{if}, loop, dan lain-lain).
+\end{enumerate}
+Fungsi numerik dievaluasi secara numerik (hasil desimal). Fungsi simbolik dapat diturunkan, diintegralkan, atau dimanipulasi secara simbolik.
+
+\subsection*{Contoh 1: Fungsi Numerik}
+\begin{lstlisting}[style=emt]
+>function f(x) := 2*x^2 + exp(sin(x));
+>f(0), f(1), f(pi)
+>f(0:5)
+>plot2d("f(x)", -pi, pi):
+\end{lstlisting}
+Hasil evaluasi:
+\begin{lstlisting}[style=emt]
+1
+4.31977682472
+20.7392088022
+[1, 4.31978, 10.4826, 19.1516, 32.4692, 50.3833]
+\end{lstlisting}
+Hasil: Grafik fungsi \(f(x)=2x^2+e^{\sin(x)}\). Terlihat osilasi kecil di atas parabola.
+
+\subsection*{Contoh 2: Fungsi dengan Domain Terbatas}
+\begin{lstlisting}[style=emt]
+>function g(x) := sqrt(x^2 - 3*x)/(x + 1);
+>g(3), g(0)
+\end{lstlisting}
+Hasil evaluasi yang tercantum pada sumber:
+\begin{lstlisting}[style=emt]
+0
+0
+\end{lstlisting}
+Catatan: \(g(1)\) menghasilkan error karena ekspresi di dalam akar bernilai negatif (kompleks).
+
+\subsection*{Contoh 3: Komposisi Fungsi}
+\begin{lstlisting}[style=emt]
+>function h(x) := f(g(x));
+>h(5)
+>plot2d("f(x)",0,10,color=red);
+>plot2d("g(x)",0,10,color=blue,style="--",>add);
+>plot2d("h(x)",0,10,color=green,style="-.-",>add):
+\end{lstlisting}
+Hasil: \(f(g(5))\approx 2.2092\). Tiga fungsi digambar bersama untuk perbandingan.
+
+\subsection*{Contoh 4: Fungsi Piecewise (Sebagai Program)}
+\[
+f(x)=
+\begin{cases}
+x^3, & x>0,\\
+x^2, & x\leq 0.
+\end{cases}
+\]
+\begin{lstlisting}[style=emt]
+>function map f(x) ...
+$  if x>0 then return x^3
+$  else return x^2
+$  endif;
+$endfunction
+>f(-5:5)
+>aspect(1.5); plot2d("f(x)",-5,5):
+\end{lstlisting}
+Hasil evaluasi:
+\begin{lstlisting}[style=emt]
+[25, 16, 9, 4, 1, 0, 1, 8, 27, 64, 125]
+\end{lstlisting}
+Hasil: Untuk \(x\leq 0\) grafik berbentuk parabola, sedangkan untuk \(x>0\) berbentuk fungsi kubik.
+
+\subsection*{Contoh 5: Fungsi Simbolik}
+\begin{lstlisting}[style=emt]
+>function f(x) &= 2*E^x;
+>$f(a)
+>f(E)
+>function g(x) &= 3*x + 1;
+>function h(x) &= f(g(x));
+>$h(x)
+>plot2d("h(x)",-1,1):
+\end{lstlisting}
+Bentuk simbolik yang dihasilkan:
+\[
+f(a)=2e^a,\qquad h(x)=2e^{3x+1}.
+\]
+Hasil: Grafik fungsi eksponensial yang digeser dan diperbesar.
+
+\section{Limit Fungsi}
+
+\subsection*{Uraian Materi (Teori)}
+Limit \(\lim_{x\to a}f(x)=L\) berarti nilai \(f(x)\) mendekati \(L\) ketika \(x\) mendekati \(a\). Limit kiri (\(x\to a^-\)) dan limit kanan (\(x\to a^+\)) harus sama agar limit ada. EMT menggunakan perintah Maxima \texttt{limit(ekspresi, variabel, nilai [, plus/minus])}.
+
+Hasil yang mungkin antara lain bilangan, \texttt{inf}, \texttt{minf}, \texttt{und} (undefined), \texttt{ind} (indefinite), dan \texttt{infinity}.
+
+\subsection*{Contoh Limit Biasa}
+\begin{lstlisting}[style=emt]
+>$showev('limit(sqrt(x^2-3*x)/(x+1), x, inf))
+\end{lstlisting}
+\[
+\lim_{x\to\infty}\frac{\sqrt{x^2-3x}}{x+1}=1.
+\]
+\begin{lstlisting}[style=emt]
+>$limit((x^3-13*x^2+51*x-63)/(x^3-4*x^2-3*x+18), x, 3)
+>aspect(1.5);
+>plot2d("(x^3-13*x^2+51*x-63)/(x^3-4*x^2-3*x+18)",0,4);
+>plot2d(3,-4/5,>points,style="ow",>add):
+\end{lstlisting}
+\[
+\lim_{x\to 3}\frac{x^3-13x^2+51x-63}{x^3-4x^2-3x+18}
+=-\frac45.
+\]
+Hasil: Grafik menunjukkan lubang di \(x=3\), tetapi limitnya \(-4/5\).
+
+\subsection*{Contoh Limit di 0}
+\begin{lstlisting}[style=emt]
+>$limit(2*x*sin(x)/(1-cos(x)), x, 0)
+>plot2d("2*x*sin(x)/(1-cos(x))",-pi,pi);
+>plot2d(0,4,>points,style="ow",>add):
+\end{lstlisting}
+\[
+\lim_{x\to 0}\frac{2x\sin x}{1-\cos x}=4.
+\]
+Hasil: Fungsi tidak terdefinisi di \(0\), tetapi limitnya \(4\).
+
+\subsection*{Contoh Limit Kiri dan Kanan}
+\begin{lstlisting}[style=emt]
+>$showev('limit(abs(x-1)/(x-1), x, 1, minus))
+>$showev('limit(abs(x-1)/(x-1), x, 1, plus))
+\end{lstlisting}
+\[
+\lim_{x\to 1^-}\frac{|x-1|}{x-1}=-1,\qquad
+\lim_{x\to 1^+}\frac{|x-1|}{x-1}=1.
+\]
+Kesimpulan: Limit di \(x=1\) tidak ada karena limit kiri tidak sama dengan limit kanan.
+
+\subsection*{Contoh Limit Tak Hingga}
+\begin{lstlisting}[style=emt]
+>$showev('limit((1+1/x)^x, x, inf))
+>plot2d("(1+1/x)^x",1,100):
+\end{lstlisting}
+\[
+\lim_{x\to\infty}\left(1+\frac1x\right)^x=e.
+\]
+Hasil: Kurva mendekati garis horizontal \(y=e\approx 2.71828\).
+
+\subsection*{Contoh Limit yang Tidak Ada (Osilasi)}
+\begin{lstlisting}[style=emt]
+>$showev('limit(sin(1/x), x, 0))
+>plot2d("sin(1/x)",-0.1,0.1):
+\end{lstlisting}
+\[
+\lim_{x\to 0}\sin\left(\frac1x\right)=\texttt{ind}.
+\]
+Hasil: Osilasi semakin cepat saat \(x\) mendekati 0.
+
+\subsection*{Contoh Limit yang Menghasilkan \(e^k\)}
+\begin{lstlisting}[style=emt]
+>$showev('limit((1+k/x)^x, x, inf))
+\end{lstlisting}
+\[
+\lim_{x\to\infty}\left(1+\frac{k}{x}\right)^x=e^k.
+\]
+
+\section{Turunan Fungsi}
+
+\subsection*{Uraian Materi (Teori)}
+Turunan \(f'(x)\) didefinisikan sebagai
+\[
+f'(x)=\lim_{h\to 0}\frac{f(x+h)-f(x)}{h}.
+\]
+Aturan turunan penting:
+\begin{itemize}
+  \item \((c)'=0\);
+  \item \((x^n)'=nx^{n-1}\);
+  \item \((\sin x)'=\cos x\);
+  \item \((\cos x)'=-\sin x\);
+  \item \((e^x)'=e^x\);
+  \item \((\ln x)'=1/x\);
+  \item aturan rantai, hasil kali, dan hasil bagi.
+\end{itemize}
+
+\subsection*{Turunan dengan Definisi Limit}
+\begin{lstlisting}[style=emt]
+>$showev('limit(((x+h)^2 - x^2)/h, h, 0))
+>$showev('limit((sin(x+h)-sin(x))/h, h, 0))
+\end{lstlisting}
+Hasil:
+\[
+\lim_{h\to0}\frac{(x+h)^2-x^2}{h}=2x,\qquad
+\lim_{h\to0}\frac{\sin(x+h)-\sin x}{h}=\cos x.
+\]
+
+\subsection*{Turunan Simbolik dengan Maxima}
+\begin{lstlisting}[style=emt]
+>$diff(x^3 - 3*x + 2, x)
+>$diff(sin(x)*exp(-x), x)
+>$diff(x^x, x)
+\end{lstlisting}
+Hasil:
+\[
+\frac{d}{dx}(x^3-3x+2)=3x^2-3,
+\]
+\[
+\frac{d}{dx}(\sin x\,e^{-x})=e^{-x}\cos x-e^{-x}\sin x,
+\]
+\[
+\frac{d}{dx}(x^x)=x^x(\log x+1).
+\]
+
+\subsection*{Visualisasi Fungsi dan Turunannya}
+\begin{lstlisting}[style=emt]
+>plot2d("x^3-3*x", -2.5,2.5, color=black, thickness=2);
+>plot2d("3*x^2-3", color=red, style="--", >add);
+>labelbox(["f(x)=x^3-3x","f'(x)=3x^2-3"], styles=["-","--"], colors=[black,red]):
+\end{lstlisting}
+Hasil: Titik stasioner \(f\) terjadi ketika \(f'=0\), yaitu \(x=\pm1\).
+
+\subsection*{Turunan Tingkat Tinggi}
+\begin{lstlisting}[style=emt]
+>$diff(sin(x), x, 2)
+>$diff(x^5, x, 3)
+\end{lstlisting}
+Hasil:
+\[
+\frac{d^2}{dx^2}\sin x=-\sin x,\qquad
+\frac{d^3}{dx^3}x^5=60x^2.
+\]
+
+\subsection*{Aturan Rantai}
+\begin{lstlisting}[style=emt]
+>$diff(sin(x^2), x)
+>$diff(exp(cos(x)), x)
+\end{lstlisting}
+Hasil:
+\[
+\frac{d}{dx}\sin(x^2)=2x\cos(x^2),\qquad
+\frac{d}{dx}e^{\cos x}=-e^{\cos x}\sin x.
+\]
+
+\section{Integral Tak Tentu}
+
+\subsection*{Uraian Materi (Teori)}
+Integral tak tentu
+\[
+\int f(x)\,dx=F(x)+C,
+\]
+dengan \(F'(x)=f(x)\). \(F\) disebut antiturunan (antiderivative) dari \(f\).
+
+Sifat-sifat:
+\begin{itemize}
+  \item \(\int(f+g)\,dx=\int f\,dx+\int g\,dx\);
+  \item \(\int cf\,dx=c\int f\,dx\);
+  \item aturan substitusi dan integrasi parsial.
+\end{itemize}
+
+\subsection*{Contoh Integral Dasar}
+\begin{lstlisting}[style=emt]
+>$integrate(x^2, x)
+>$integrate(sin(x), x)
+>$integrate(exp(x), x)
+>$integrate(1/x, x)
+\end{lstlisting}
+Hasil:
+\[
+\int x^2\,dx=\frac{x^3}{3},\quad
+\int\sin x\,dx=-\cos x,\quad
+\int e^x\,dx=e^x,\quad
+\int\frac1x\,dx=\log x.
+\]
+
+\subsection*{Integral dengan Substitusi (Otomatis oleh Maxima)}
+\begin{lstlisting}[style=emt]
+>$integrate(2*x*exp(x^2), x)
+>$integrate(cos(x)*sin(x), x)
+\end{lstlisting}
+Hasil:
+\[
+\int 2xe^{x^2}\,dx=e^{x^2},\qquad
+\int\cos x\sin x\,dx=-\frac{\cos^2x}{2}.
+\]
+
+\subsection*{Visualisasi Fungsi dan Antiturunannya}
+\begin{lstlisting}[style=emt]
+>plot2d("sin(x)*exp(-x)", 0, 4*pi, color=blue, thickness=2);
+>plot2d(''integrate("sin(x)*exp(-x)",0,x)'', 0, 4*pi, color=red, style="--", >add);
+>labelbox(["f(x)","F(x)=integral f"], styles=["-","--"], colors=[blue,red]):
+\end{lstlisting}
+Hasil: \(F(x)\) adalah antiturunan yang dimulai dari 0. Terlihat \(F\) naik saat \(f\) positif dan turun saat \(f\) negatif.
+
+\section{Integral Tentu dan Aplikasinya}
+
+\subsection*{Uraian Materi (Teori)}
+Integral tentu
+\[
+\int_a^b f(x)\,dx=F(b)-F(a)
+\]
+merepresentasikan luas bersih antara kurva \(y=f(x)\) dan sumbu \(x\) dari \(a\) ke \(b\).
+
+Aplikasi penting:
+\begin{itemize}
+  \item luas daerah;
+  \item volume benda putar;
+  \item panjang kurva;
+  \item pusat massa, dan lain-lain.
+\end{itemize}
+
+\subsection*{Contoh Integral Tentu}
+\begin{lstlisting}[style=emt]
+>$integrate(x^2, x, 0, 1)
+>$integrate(sin(x), x, 0, pi)
+>$integrate(exp(-x^2), x, -inf, inf)
+\end{lstlisting}
+Hasil:
+\[
+\int_0^1x^2\,dx=\frac13,\qquad
+\int_0^\pi\sin x\,dx=2,\qquad
+\int_{-\infty}^{\infty}e^{-x^2}\,dx=\sqrt{\pi}.
+\]
+
+\subsection*{Visualisasi Luas di Bawah Kurva}
+\begin{lstlisting}[style=emt]
+>plot2d("x^2", 0, 1, >filled, fillcolor=lightblue, title="Luas di bawah y=x^2 dari 0 ke 1"):
+\end{lstlisting}
+Hasil: Daerah yang diarsir memiliki luas \(1/3\).
+
+\subsection*{Aplikasi: Volume Benda Putar (Metode Cakram)}
+\[
+V=\pi\int [R(x)]^2\,dx.
+\]
+\begin{lstlisting}[style=emt]
+>$integrate(pi*(sqrt(x))^2, x, 0, 4)
+\end{lstlisting}
+Hasil:
+\[
+V=\int_0^4\pi(\sqrt{x})^2\,dx=8\pi.
+\]
+Hasil ini merupakan volume benda putar dari kurva \(y=\sqrt{x}\) terhadap sumbu \(x\), dari 0 sampai 4.
+
+\section{Barisan dan Deret}
+
+\subsection*{Uraian Materi (Teori)}
+Barisan adalah fungsi dari bilangan asli ke bilangan real: \(a_1,a_2,a_3,\ldots\). Deret adalah jumlah suku-suku barisan:
+\[
+S=a_1+a_2+a_3+\cdots.
+\]
+Barisan konvergen jika \(\lim a_n\) ada dan berhingga. Deret konvergen jika barisan jumlah parsialnya konvergen. Uji kekonvergenan antara lain uji banding, uji rasio, uji akar, dan uji integral.
+
+\subsection*{Contoh Barisan}
+\begin{lstlisting}[style=emt]
+>a = 1:10; plot2d(a, 1/a, >points, style="o", title="Barisan 1/n"):
+>plot2d(1:20, (1+1/(1:20))^(1:20), >points):
+\end{lstlisting}
+Hasil: Barisan \(1/n\) konvergen ke 0. Barisan \((1+1/n)^n\) mendekati \(e\).
+
+\subsection*{Iterasi sampai Konvergen}
+\begin{lstlisting}[style=emt]
+>iterate("cos(x)", 1)
+>iterate("(x+2/x)/2", 2)
+\end{lstlisting}
+Hasil:
+\begin{lstlisting}[style=emt]
+0.739085133216
+1.41421356237
+\end{lstlisting}
+Nilai pertama \(\approx0.739085\) merupakan titik tetap dari \(\cos(x)\), yaitu solusi \(x=\cos(x)\). Nilai kedua \(\approx1.41421\) merupakan hampiran \(\sqrt2\) dengan metode Newton/Babylonian.
+
+\subsection*{Deret Taylor}
+\begin{lstlisting}[style=emt]
+>$taylor(exp(x), x, 0, 5)
+>$taylor(sin(x), x, 0, 7)
+\end{lstlisting}
+Hasil:
+\[
+e^x\approx 1+x+\frac{x^2}{2}+\frac{x^3}{6}+\frac{x^4}{24}+\frac{x^5}{120},
+\]
+\[
+\sin x\approx x-\frac{x^3}{6}+\frac{x^5}{120}-\frac{x^7}{5040}.
+\]
+\begin{lstlisting}[style=emt]
+>plot2d("exp(x)", 0, 2, color=black, thickness=2);
+>plot2d(&taylor(exp(x),x,0,2), >add, color=blue, style="--");
+>plot2d(&taylor(exp(x),x,0,4), >add, color=red, style="-.-");
+>labelbox(["e^x","T2","T4"], styles=["-","--","-.-"], colors=[black,blue,red]):
+\end{lstlisting}
+Hasil: Semakin tinggi orde Taylor, semakin baik hampiran di dekat 0.
+
+\subsection*{Deret Fourier Sederhana}
+\begin{lstlisting}[style=emt]
+>plot2d(&sum(sin((2*k+1)*x)/(2*k+1), k, 0, 20), 0, 2*pi):
+\end{lstlisting}
+Hasil: Hampiran gelombang persegi (square wave) oleh deret Fourier.
+
+\subsection*{Jumlah Deret Tak Hingga}
+\begin{lstlisting}[style=emt]
+>$ev(sum(1/x^2, x, 1, inf), simpsum=true)
+>$ev(sum(1/n!, n, 0, inf), simpsum=true)
+\end{lstlisting}
+Hasil:
+\[
+\sum_{n=1}^{\infty}\frac1{n^2}=\frac{\pi^2}{6},\qquad
+\sum_{n=0}^{\infty}\frac1{n!}=e.
+\]
+
+\section{Fungsi Multivariabel}
+
+\subsection*{Uraian Materi (Teori)}
+Fungsi dua variabel \(z=f(x,y)\) digambarkan sebagai permukaan di ruang 3D. Turunan parsial:
+\[
+f_x=\frac{\partial f}{\partial x},\qquad
+f_y=\frac{\partial f}{\partial y}.
+\]
+Integral ganda digunakan untuk menghitung volume di bawah permukaan.
+
+\subsection*{Definisi dan Plot}
+\begin{lstlisting}[style=emt]
+>function f(x,y) := exp(-x^2 - y^2) * cos(x) * cos(y);
+>plot3d("f", r=3, n=50, >hue, >spectral):
+>plot3d("x^2 - y^2", r=2, >spectral, >contour):
+\end{lstlisting}
+Hasil: Permukaan gelombang teredam dan permukaan pelana (saddle surface).
+
+\subsection*{Turunan Parsial}
+\begin{lstlisting}[style=emt]
+>$diff(x^2*y + y^3, x)
+>$diff(x^2*y + y^3, y)
+\end{lstlisting}
+Hasil:
+\[
+\frac{\partial}{\partial x}(x^2y+y^3)=2xy,\qquad
+\frac{\partial}{\partial y}(x^2y+y^3)=x^2+3y^2.
+\]
+
+\subsection*{Integral Ganda (Contoh Sederhana)}
+\begin{lstlisting}[style=emt]
+% $integrate(integrate(x*y, x, 0, 1), y, 0, 1)
+\end{lstlisting}
+Perintah integral ganda di atas tercantum sebagai contoh komentar pada sumber.
+
+\section{Contoh-Contoh Tambahan dari Buku Kalkulus}
+
+\subsection*{Contoh 1: Limit Bentuk Tak Tentu \(0/0\)}
+Soal: Hitung \(\lim_{x\to0}(1-\cos x)/x^2\).
+\begin{lstlisting}[style=emt]
+>$showev('limit((1-cos(x))/x^2, x, 0))
+>plot2d("(1-cos(x))/x^2", -1,1);
+>plot2d(0,0.5,>points,style="ow",>add):
+\end{lstlisting}
+Hasil:
+\[
+\lim_{x\to0}\frac{1-\cos x}{x^2}=\frac12.
+\]
+Hasil: Limit terkonfirmasi secara visual.
+
+\subsection*{Contoh 2: Turunan Fungsi Komposisi}
+Soal: Turunkan \(f(x)=\sin(e^{x^2})\).
+\begin{lstlisting}[style=emt]
+>$diff(sin(exp(x^2)), x)
+\end{lstlisting}
+Hasil:
+\[
+f'(x)=2xe^{x^2}\cos(e^{x^2}).
+\]
+
+\subsection*{Contoh 3: Integral Substitusi}
+Soal: Hitung \(\int x\sqrt{x^2+1}\,dx\).
+\begin{lstlisting}[style=emt]
+>$integrate(x*sqrt(x^2+1), x)
+\end{lstlisting}
+Hasil:
+\[
+\int x\sqrt{x^2+1}\,dx=\frac{(x^2+1)^{3/2}}{3}.
+\]
+
+\subsection*{Contoh 4: Integral Tentu (Luas)}
+Soal: Hitung luas daerah di bawah \(y=1/\sqrt{x}\) dari \(x=1\) sampai \(x=4\).
+\begin{lstlisting}[style=emt]
+>$integrate(1/sqrt(x), x, 1, 4)
+\end{lstlisting}
+Hasil:
+\[
+\int_1^4\frac1{\sqrt{x}}\,dx=2.
+\]
+
+\subsection*{Contoh 5: Kekonvergenan Deret}
+Soal: Apakah deret \(\sum 1/n^2\) konvergen? Berapa jumlahnya?
+\begin{lstlisting}[style=emt]
+>$ev(sum(1/n^2, n, 1, inf), simpsum=true)
+\end{lstlisting}
+Hasil: Deret konvergen dengan jumlah \(\pi^2/6\).
+
+\subsection*{Contoh 6: Metode Newton}
+Soal: Gunakan iterasi Newton untuk menghampiri akar dari \(x^3-2=0\), yaitu \(\sqrt[3]{2}\).
+\begin{lstlisting}[style=emt]
+>function newtoncalc(x) := x - (x^3-2)/(3*x^2);
+>iterate("newtoncalc", 1.2, 6)
+\end{lstlisting}
+Hasil: Barisan iterasi konvergen dengan cepat ke \(\approx1.25992\).
+
+\section{Ringkasan Perintah Penting}
+
+\subsection*{Fungsi}
+\begin{lstlisting}[style=emt]
+function f(x) := ...     (numerik)
+function f(x) &= ...     (simbolik)
+\end{lstlisting}
+
+\subsection*{Limit}
+\begin{lstlisting}[style=emt]
+$limit(ekspresi, x, a)
+$limit(ekspresi, x, a, plus) / minus
+$showev('limit(...))
+\end{lstlisting}
+
+\subsection*{Turunan}
+\begin{lstlisting}[style=emt]
+$diff(f, x)
+$diff(f, x, n)           (turunan ke-n)
+\end{lstlisting}
+
+\subsection*{Integral}
+\begin{lstlisting}[style=emt]
+$integrate(f, x)         (tak tentu)
+$integrate(f, x, a, b)   (tentu)
+\end{lstlisting}
+
+\subsection*{Barisan/Iterasi}
+\begin{lstlisting}[style=emt]
+iterate("f", x0)
+iterate("f", x0, n)
+\end{lstlisting}
+
+\subsection*{Deret Taylor}
+\begin{lstlisting}[style=emt]
+$taylor(f, x, a, n)
+\end{lstlisting}
+
+\subsection*{Plot}
+\begin{lstlisting}[style=emt]
+plot2d(...)
+plot3d(...)
+\end{lstlisting}
+
+\end{document}
