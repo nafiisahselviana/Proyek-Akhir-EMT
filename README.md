@@ -8,14 +8,14 @@
 
 ### Deskripsi Proyek
 
-Repository ini berisi kumpulan hasil pekerjaan selama perkuliahan Aplikasi Komputer menggunakan **Euler Math Toolbox (EMT)**, serta pengembangan dokumen matematika menggunakan LaTeX dan Markdown.
+Repository ini berisi kumpulan hasil pekerjaan selama perkuliahan Aplikasi Komputer menggunakan **Euler Math Toolbox (EMT)**, serta penyusunan dan pengembangan dokumen matematika menggunakan LaTeX yang dikompilasi menjadi PDF melalui Overleaf.
 
 ### Struktur Repository
 
 | Folder/File | Keterangan |
 |---|---|
 | [`Notebook EMT/`](Notebook%20EMT/) | Kumpulan file notebook EMT (`.en`) |
-| [`Images/`](Images/) | Kumpulan gambar pendukung notebook EMT |
+| [`Images/`](Images/) | Kumpulan gambar pendukung notebook EMT, dokumen LaTex, dan PDF |
 | [`LaTeX/`](LaTex/) | File sumber dokumen LaTeX (`.tex`) |
 | [`PDF/`](PDF/) | Hasil akhir dokumen dalam format PDF (`.pdf`) |
 | `README.md` | Informasi dan dokumentasi repository |
