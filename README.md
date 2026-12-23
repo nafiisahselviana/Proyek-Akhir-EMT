@@ -22,6 +22,6 @@ Repository ini berisi kumpulan hasil pekerjaan selama perkuliahan Aplikasi Kompu
 
 ### Repository dan Website
 
-- **Repository GitHub:** https://github.com/nafiisahselviana/Proyek-Akhir-EMT
-- **Website GitHub Pages:** https://nafiisahselviana.github.io/Proyek-Akhir-EMT/
+- **[Repository GitHub](https://github.com/nafiisahselviana/Proyek-Akhir-EMT)**
+- **[Website GitHub Pages](https://nafiisahselviana.github.io/Proyek-Akhir-EMT/)**
 
